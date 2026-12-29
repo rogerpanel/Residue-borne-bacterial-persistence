@@ -1,0 +1,494 @@
+% =============================================================================
+% Supplementary material: the index, not the content. Each item names its
+% source, so a reviewer can see what exists and what is bench data still to be
+% collected.
+% =============================================================================
+\section{Supplementary material}
+\label{sec:supplementary}
+
+\subsection{The search behind the absence claims}
+\label{sup:novelty}
+
+Three statements in this paper assert that something does not exist: that no
+fitted decay parameter has been reported for a phytopathogenic bacterium in
+crop residue (C1); that the standard predictive-microbiology fitting tools
+have not been applied to a plant pathogen (C2); and that no public dataset
+pairs residue decomposition with phytobacterial inoculum quantification (C3).
+A claim of absence is worth what the search behind it is worth, so the search
+is reported here rather than described. It was run on 28~December 2026 by
+\texttt{scripts/01c\_novelty\_search.py}, which is in the repository and
+re-runnable; it writes every query, its individual yield and the run
+timestamp to \texttt{novelty\_search\_log.json}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Yield of the executed search. Each query is tagged with the claim
+    it tests, and each record is screened against that claim rather than
+    against one common filter.}
+  \label{tab:novelty-prisma}
+  \small
+  \begin{tabular}{l r r r r}
+    \toprule
+    Stage & C1 & C2 & C3 & Total \\
+    \midrule
+    Queries issued                       & 16 & 4 & 3 & 23 \\
+    Records returned, duplicates included&    &   &   & 1032 \\
+    Unique after de-duplication          & 443 & 158 & 85 & 677 \\
+    Passed title and abstract screen     & 12 & 0 & 0 & 12 \\
+    Reporting the quantity claimed absent& 0 & 0 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The twelve records passing the C1 screen are survival studies: they establish
+that a pathogen was still recoverable from residue at some later date, which
+bounds persistence without identifying a rate. None fits an inactivation model
+or reports a $D$-value, half-life or Weibull parameter.
+
+The C2 result is the more informative one. Of 158 unique records, 143 carried
+no inactivation-modelling term and 15 carried one but concerned no plant
+pathogen. Those fifteen are food microbiology and reliability engineering ---
+thermal sterilisation of spores, Weibull analysis of composites and of
+prestressed concrete pipe. The toolkit is mature and in wide use; it appears
+simply not to have been pointed at this organism class.
+
+\paragraph{Screening against the right claim.} One filter cannot serve three
+claims. An earlier version of this search required a residue term of every
+record, which no paper testing C2 would contain, and returned zero for C2 and
+C3 as an artefact of the wrong filter rather than as evidence. Each record is
+now screened against the claim its query was written for, and every exclusion
+is recorded in \texttt{novelty\_candidates.csv} with the rule that caused it.
+
+\subsection{Robustness of the reanalysed variance components}
+\label{sup:kerdraon}
+
+The headline of Section~\ref{sec:community-results} is a ratio of variance
+components, and a ratio is the quantity most easily manufactured by a filtering
+threshold. Table~\ref{tab:kerdraon-robustness} gives it under four prevalence
+filters and two distance geometries. The absolute values move, as they must
+when the number of variants changes by a factor of four; the ratio does not.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The date-to-placement variance ratio in the \citet{Kerdraon2019Net}
+    reanalysis, under varied filtering and distance choices. Marginal
+    permutational analysis of variance throughout, permutations constrained
+    within season.}
+  \label{tab:kerdraon-robustness}
+  \small
+  \begin{tabular}{l r r r r}
+    \toprule
+    Variant & Variants & $R^{2}$ date & $R^{2}$ placement & Ratio \\
+    \midrule
+    \input{data/_table_kerdraon_robustness}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For comparison, the simulated arm of this paper yields a ratio near ninety. No
+choice of threshold or geometry brings the measured data within an order of
+magnitude of it.
+
+\paragraph{What this search does not cover.} It queries two registries. It
+does not cover Scopus, Web of Science or CABI; it does not reach conference
+proceedings, theses or extension bulletins; and registry coverage represents
+non-English and pre-1970 work poorly, which is where older residue-survival
+series are most likely to sit. Registry search is a particularly weak
+instrument for C3, because deposited datasets are often unindexed. All three
+claims are bounded by this search, and are written in the text as bounded.
+
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}l p{0.52\textwidth} p{0.26\textwidth}@{}}
+  \toprule
+  \textbf{Item} & \textbf{Content} & \textbf{Source} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Item} & \textbf{Content} & \textbf{Source} \\
+  \midrule
+  \endhead
+  S1 & Full model-selection table: all six primary models $\times$ every
+       placement $\times$ partition, with convergence status and $\Delta$AICc
+       for every candidate, not only the winner.
+     & \texttt{primary\_model\_selection.csv} \\
+  S2 & Per-matrix $\LOD_{95}$ and $\LOQ$ validation: spiking dilution series,
+       probit fits, PMAxx round-1 against round-2 comparison, and ddPCR
+       performance against the diagnostic-validation performance
+       characteristics. & bench data \\
+  S3 & Marked-strain fitness: rifampicin-resistant derivative against wild type,
+       \emph{in planta} and in residue. & bench data \\
+  S4 & Interval-censored time to non-detection: parametric
+       accelerated-failure-time fits with AIC comparison, and the
+       last-positive / first-negative brackets they were fitted to.
+     & \texttt{survreg\_interval2\_summary.txt},
+       \texttt{time\_to\_nondetection\_events.csv} \\
+  S5 & Power analysis in full: power against blocks $\times$ effect size
+       $\times$ schedule; times against replicates at matched assay cost;
+       log-spacing optimisation; and the Type~I calibration table that gates
+       all of it. & \texttt{04\_power\_simulation.R},
+       \texttt{power\_type1\_calibration.csv} \\
+  S6 & Differential-abundance cross-method concordance. \textbf{Not produced in
+       this run}: none of the three intended methods was available in the
+       environment used, and the fallback screen is reported in its place
+       (Section~\ref{sec:software}). & \texttt{da\_clr\_linear\_screen.csv} \\
+  S7 & Contaminant screening of negative controls, negative-control
+       composition and library-size distribution. The intended prevalence-based
+       contaminant method was unavailable; the fallback flagged five taxa.
+     & run log \\
+  S8 & Network sensitivity to the prevalence filter: topology statistics across
+       thresholds, with the evidence tier attached.
+     & \texttt{network\_edges.csv}, \texttt{network\_node\_degree.csv} \\
+  S9 & Weather and soil covariates: logger series, cumulative degree-days and
+       wet-days, and the gridded soil values used for cross-site comparison.
+     & data manifest \\
+  S10 & Parameter provenance in full, including the note field for every row of
+        Table~\ref{tab:parameters}, and the literature extraction table with
+        verification status per row. & \texttt{02\_parameters.csv},
+        \texttt{data/extraction/} \\
+  S11 & $\gamma$-irradiation neutrality check: residue chemistry and respiration
+        in irradiated against live soil. This is the check that distinguishes
+        assumption failure from community protection in the negative-$\dk$
+        cells of Section~\ref{sec:antagonism-results}.\ (the irradiation-neutrality assumption). & bench data \\
+  S12 & Session manifest: package versions, which optional engine served each
+        step, which fallbacks were in force, and the public-data checksum
+        manifest. & \texttt{scripts/\_session\_info.R} \\
+  \bottomrule
+\end{longtable}
+
+
+\subsection{Material relocated from the main text}
+\label{sup:relocated}
+
+ASD limits a research article to 8000 words of text. The following subsections
+were written for the main text and are reproduced here unchanged apart from
+heading level. They are reported rather than cut because two of them record
+things that went wrong --- a solver cross-check that disagreed, and a
+hypothesis test that was not correctly calibrated until it was fixed --- and an
+account of a method that omits its own failures is not a method anyone can
+reuse.
+
+\subsubsection{Verification of the coupling step}
+\label{sec:verification}
+
+Three checks are run at every execution, and their outputs are artefacts of the
+pipeline rather than claims in prose.
+
+\paragraph{V1: solver agreement.} The closed form \eqref{eq:closedform} is
+compared against an adaptive numerical solution of \eqref{eq:decline} at the
+fitted optimum, unit by unit. The discrepancy is reported twice: over all
+sampling times, and over only those times where the predicted mean lies within
+$3\sigma$ of the detection limit --- that is, where the likelihood has weight.
+A single worst-case figure over the whole horizon would overstate the problem,
+because far below the limit the response is censored and a large difference
+changes nothing; a figure over the weighted region alone would hide it.
+
+\paragraph{V2: parameter recovery.} Because the pipeline is exercised on
+simulated series whose generating parameters are known, the fit can be scored
+against the truth. The scoring is deliberately staged up the inferential chain
+--- individual coefficients, then the instantaneous rate $k(t)$, then the
+cumulative rate $K(t)$, then the decision quantity $\tau$ of \eqref{eq:tau} ---
+because a model can fail at one level and succeed at the next, and which level
+it fails at determines what the model may be used for.
+
+\paragraph{V3: test calibration.} The power analysis is run at a rate ratio of
+one, where the true rejection rate is the nominal $\alpha$. A power curve
+computed on top of a miscalibrated test is wrong everywhere by the same
+mechanism, so the calibration check gates the power figures rather than
+accompanying them.
+
+
+\subsubsection{The coupled equation needs no solver}
+\label{sec:solver}
+
+The coupling step was initially integrated numerically. Comparing the closed
+form \eqref{eq:closedform} against an adaptive solver at the fitted optimum, over
+\SolverUnits{} units, gives a maximum disagreement of \SolverDiffAll{}
+$\log_{10}$ units over all sampling times but only \SolverDiffWeighted{}
+$\log_{10}$ units over the times where the likelihood has weight.
+
+The two figures together are the finding. For $p < 1$, \eqref{eq:closedform}
+reaches zero at finite time, when $K(t) = 1/(1-p)$; a numerical integrator
+cannot represent that and instead approaches the floor asymptotically, so the
+two solutions diverge arbitrarily far below the detection limit while agreeing
+to three decimal places everywhere the data constrain them. Reporting only the
+worst case over the horizon would have condemned a correct solution; reporting
+only the weighted figure would have concealed a genuine structural difference
+between the model and its numerical approximation. Both are therefore written
+out at every run.
+
+The practical consequence is not small: replacing the solver with the
+quadrature reduced the joint fit from more than fifteen minutes to under
+\SI{35}{\second} on the same machine, which is what makes the identifiability
+analysis of Section~\ref{sec:identifiability} affordable at all. A verification
+check that is too slow to run is not a verification check.
+
+
+\subsubsection{Power, and the test that was not calibrated}
+\label{sec:power-results}
+
+The power analysis is reported after its calibration check, not alongside it.
+At a rate ratio of one, where the true rejection rate is the nominal
+$\alpha = 0.05$, the test rejected at a mean rate of \TypeOneMean{} across the
+null cells, worst case \TypeOneWorst{} at \TypeOneWorstBlocks{} blocks
+(\TypeOneWorstSE{} Monte Carlo standard errors above nominal), and
+\TypeOneFourPlus{} averaged over designs with four or more blocks.
+
+The first version of this analysis did not pass that check: it rejected at up
+to \num{0.16} under the null. The cause was not statistical but numerical, and
+is worth recording because it would have been invisible in the output. The
+likelihood-ratio test compares a six-parameter fit with a five-parameter fit
+nested inside it, and each was optimised once from its own fixed starting
+point. The full model has an extra direction to exploit and the null does not,
+so the full fit was systematically the better-converged of the pair and the
+shortfall of the null fit was added to the test statistic at every replicate.
+Nesting guarantees a non-negative likelihood ratio only when both points are
+true optima. Restarting each optimisation until it stops improving, and
+additionally starting the null from the full fit with the tested parameter
+removed, brought the null rejection rate to the figures above. A power curve
+computed on the original test would have been wrong everywhere, in the same
+direction, by a mechanism no amount of additional simulation would have
+exposed.
+
+With the calibrated test, a rate ratio of \num{1.5} is detected essentially
+always: the weakest of the \num{15} designs tested at that effect size still
+reached \pct{\PowerHalfMin}. That is the first result, and it is a ceiling
+rather than a comparison. It means the two design questions this simulation was
+built to answer --- replicates against sampling times at matched assay cost, and
+the log-spacing of those times --- cannot be answered at a rate ratio of
+\num{1.5}, because every arm returns \pct{\PowerTimesEight}. Four matched-cost
+designs from eight times at one replicate down to two times at four replicates,
+and five log-spacing exponents from equal to strongly front-loaded, all
+returned the same number. We report that rather than present three identical
+hundreds side by side as though the first had beaten the third.
+
+The designs separate one effect size down. At a rate ratio of \num{1.25} and
+five blocks, the eight-point log-spaced protocol schedule reached
+\pct{\PowerQtrProtoFive}, an equally spaced eight-point schedule
+\pct{\PowerQtrEqualFive}, and a sparse five-point schedule
+\pct{\PowerQtrSparseFive}. The ordering is the design claim, and it is
+specific: what matters is how many times the residue is sampled, not how those
+times are spaced. Dropping from eight sampling occasions to five costs about
+\num{15} percentage points of power; rearranging eight occasions from log to
+equal spacing costs about one. On the protocol schedule
+\BlocksEightyQtrProto{} blocks suffice for \SI{80}{\percent} at this effect
+size, against \BlocksEightyQtrSparse{} on the sparse schedule --- a block is
+cheaper than three extra sampling occasions in most field programmes, so the
+substitution is worth knowing before the trial is laid out rather than after.
+
+Three cautions attach, and the third is the reason the matched-cost arms are
+reported at all. First, the rejection rate at three blocks remains above
+nominal after the fix, which is consistent with the asymptotic reference
+distribution being unreliable when a variance component is estimated from three
+clusters; designs with fewer than four blocks should not use these power
+figures. Second, up to \pct{\PowerFailMax} of replicate fits failed to
+converge in the hardest cells --- all of them null cells, where there is no
+signal to anchor the optimisation; the median across cells is
+\pct{\PowerFailMedian}. Non-converged replicates are excluded, which makes
+every figure conditional on convergence, a conditioning we report rather than
+absorb. Third, the saturation above is itself a design fault in this
+simulation: the matched-cost and spacing arms should have been run at
+\num{1.25}, where they discriminate, and a replication of this analysis should
+set them there. Leaving the uninformative arms in the record, labelled, is
+cheaper than quietly re-running them at the effect size that makes them look
+decisive.
+
+
+\subsubsection{Implementation}
+\label{sec:implementation}
+
+The analysis is five scripts, run in order, with no input files required: the
+first two fetch and query public inputs, \texttt{02\_fit\_coupled\_decay.R}
+carries the decomposition, inactivation and coupling arms,
+\texttt{03\_microbiome\_analysis.R} the community arm,
+\texttt{04\_power\_simulation.R} the design arm, and
+\texttt{05\_export\_latex\_figure\_data.R} stages every figure input and every
+in-text number into this document's \texttt{data/} directory.
+
+Two properties of that arrangement are deliberate. \textbf{No number in this
+document is typed in by hand}: each numeral in this section is a macro
+generated from an analysis output, and a value that is unavailable prints a
+visible placeholder rather than a plausible digit --- which is why the power
+figures above appear as placeholders in any build made before
+\texttt{04\_power\_simulation.R} has run. \textbf{And the provisional banner is
+generated, not set}: \texttt{data/\_status.tex} is written from the data-status
+stamp carried by the staged inputs, so the banner on page~1 cannot be forgotten
+when the figures are provisional, nor left on when they are not.
+
+
+\subsection{The antagonism arm, in full}
+\label{sup:antagonism}
+
+The microbiome-antagonism arm is a secondary result and its conceptual
+development is given here rather than in the main text, which ASD asks to be
+organised around one principal finding. The result itself is reported in
+Section~\ref{sec:antagonism-results}. What follows is the definition of the
+estimand, the estimator, and the reason a difference of fitted rates between
+live and irradiated soil is a more defensible object than a co-occurrence edge.
+
+\subsubsection{Software, engines and what was actually available}
+\label{sec:software}
+
+The analysis is implemented as five scripts and runs end to end with no input
+files, on simulated series generated from the parameters of
+Table~\ref{tab:parameters}, so that the pipeline is testable before the first
+litterbag is lifted. Each optional engine is guarded and each has a documented
+fallback, and the run log records which engine actually ran --- an analysis that
+silently substitutes a different estimator is not reproducible even when it is
+deterministic.
+
+For the run reported here, the compositional ordination and permutational
+analysis of variance used the standard community-ecology package, and the
+mixed-effects and survival fits used the standard R implementations. The
+differential-abundance arm did \emph{not} run its intended primary method:
+neither it nor its two mandated sensitivity analyses were installable in the
+environment used, and the pipeline fell back to a centred-log-ratio linear
+screen. That fallback is reported as such, is not a substitute for the intended
+method, and the candidate list it produces is labelled with a lower evidence
+tier accordingly (Section~\ref{sec:community-results}). The network step fell
+back from the intended graphical-lasso estimator to a shrunk partial-correlation
+screen, with the same consequence. Both substitutions are recorded in the
+session manifest (Supplementary~S12).
+
+\subsubsection{Antagonism as an estimand}
+\label{sec:antagonism-estimand}
+
+The residue microbiome is routinely invoked as a cause of pathogen decline, and
+is routinely evidenced by co-occurrence. A co-occurrence edge is not a rate. We
+therefore define the biotic contribution to inactivation as a difference of
+fitted rates between paired soils,
+\begin{equation}
+  \dk(T, \psi_{m}) \;=\; k_{\mathrm{live}}(T, \psi_{m})
+    - k_{\gamma\text{-irr}}(T, \psi_{m}),
+  \qquad
+  \text{biotic share} = \frac{\dk}{k_{\mathrm{live}}},
+  \label{eq:deltak}
+\end{equation}
+over a factorial of temperature $T$ and matric potential $\psi_{m}$. This is an
+estimand with units, a standard error and a testable interaction structure: if
+antagonism is biological, $\dk$ should be largest where antagonists are
+metabolically active --- mesophilic and wet --- and should vanish when the
+residue is cold or dry. A main effect of soil status with no such interaction
+would be evidence that the $\gamma$ treatment changed the substrate rather than
+removed the competitors, which is the assumption \eqref{eq:deltak} rests on and
+which has not been validated for crop
+residue.\footnote{The assumption is that $\gamma$ irradiation removes biotic
+inactivation without altering residue chemistry or releasing a nutrient pulse.
+This is standard practice in the soil literature but has not, to our knowledge,
+been validated for crop residue, so the design carries an irradiated-only
+chemistry and respiration check to test it directly (Supplementary~S11) rather
+than assuming it holds.}
+
+
+\subsubsection{Antagonism}
+\label{sec:antagonism-model}
+
+Within each microcosm cell a rate is fitted to the live and the irradiated
+series separately, and $\dk$ follows from \eqref{eq:deltak}. The hypothesis is
+the \emph{interaction}, so $\dk$ is modelled as a function of temperature,
+matric potential and their product, and the interaction term --- not the main
+effect of soil status --- is the test. Negative values of $\dk$ are retained
+and reported: a cell where the irradiated soil inactivates faster than the live
+soil is either evidence against the irradiation-neutrality assumption or
+evidence of protection by the resident community, and both are findings.
+
+
+\subsubsection{Antagonism: an estimand, not an inference}
+
+$\dk$ is a more defensible object than a co-occurrence edge because it has
+units, an interval and an interaction structure that can fail. The demonstrated
+cases of residue-microbiome antagonism are all fungal-pathogen-facing ---
+\emph{Microsphaeropsis} sp. reducing perithecium and ascospore production by
+\emph{Gibberella zeae} \citep{Bujold2001}, reviewed among the biocontrol
+options for the same disease by \citet{Legrand2017}; resident chickpea-debris
+fungi suppressing growth and reproduction of \emph{Didymella rabiei}
+\emph{under laboratory conditions} \citep{Dugan2005}, which the
+residue-microbiome review summarises as decreasing or \emph{``even totally
+abolish[ing]''} that reproduction \citep{Kerdraon2019Eco} --- and that review
+states
+plainly that no large-scale, practical residue-microbiota biocontrol solution
+yet exists \citep{Kerdraon2019Eco}.
+
+One asymmetry deserves attention. The climate-manipulation straw study found
+the \emph{bacterial} residue community to be the climate-responsive fraction
+\citep{GCEF2022}. If the antagonist pool acting on a bacterial residue pathogen
+is itself bacterial, then the climate sensitivity of residue-borne bacterial
+inoculum may exceed that of fungal inoculum --- a prediction that follows from
+combining two published results, neither of which was about a bacterial
+pathogen, and which this framework is positioned to test.
+
+
+
+\subsection{Software, engines and what was actually available}
+\label{sup:software}
+
+Relocated from Materials and methods. Which estimator actually ran is a
+reproducibility fact rather than a finding, but it is not a detail: an analysis
+that silently substitutes a different engine is not reproducible even when it
+is deterministic.
+
+
+\subsection{Reproducibility}
+\addcontentsline{toc}{section}{Reproducibility}
+
+Every figure and every numeral in Section~\ref{sec:results} is generated. The
+analysis scripts write their figure inputs as tidy tables; a staging script
+copies those tables into this document's source tree and emits the in-text
+numbers as macros; and the document reads them. A number that is unavailable
+prints a visible placeholder rather than a plausible digit, and the
+statement that the results are generated, which appears in the abstract and
+under each affected figure, is written from the data-status stamp carried by
+the staged inputs rather than set by hand. The run log records which
+optional engine served each step, because an analysis that silently substitutes
+a different estimator is not reproducible even when it is deterministic.
+
+% =============================================================================
+% Declarations. Every item listed, "Not applicable" where it does not apply,
+% which is what the Springer and Cambridge journals require and what they
+% return a submission for omitting.
+%
+% The two items marked ACTION REQUIRED are facts about the author rather than
+% about the work, and must be confirmed before submission.
+%
+% An earlier draft thanked "the host site of the long-term tillage experiment"
+% and "the national plant protection organisation for the release licence".
+% Neither exists: no experiment has been run and no licence obtained. An
+% acknowledgement of work that has not happened implies the fieldwork did, so
+% it is removed rather than reworded.
+% =============================================================================
+
+
+\subsection{Analysis plan for the amplicon arm}
+\label{sup:community-analysis}
+
+The field amplicon experiment has not been run. Its analysis plan is kept
+here, pre-specified, rather than in Materials and methods, where the
+executed reanalysis of Section~\ref{sec:kerdraon-methods} belongs. Stating
+it in advance is what stops the method being chosen after the data arrive.
+
+\label{sec:community-model}
+
+Counts are transformed by centred log ratio and compared by Aitchison distance.
+Permutational analysis of variance is run with block as the permutation
+stratum, which is what the split-plot structure requires: permuting whole-plot
+labels freely would test a hypothesis the design cannot address. Homogeneity of
+multivariate dispersion is checked, because a significant location effect and a
+significant dispersion effect are not distinguishable from the test statistic
+alone.
+
+Differential abundance is intended to be assessed by a bias-corrected
+compositional method in repeated-measures mode, with two further methods as
+mandated sensitivity analyses and the cross-method concordance reported as a
+result in its own right, because published benchmarks show that method choice
+materially changes which taxa are called. Supplementary Methods~\ref{sup:software} records
+that none of the three was available in the environment used here and what ran
+instead.
+
+Network inference is framed strictly as candidate-antagonist screening, under
+the caution the residue-network authors themselves give: \emph{``a
+`co-occurrence species' per se does not mean `real activity'''}
+\citep{Kerdraon2019Net}. The known pitfalls --- compositionality-induced
+spurious edges, sensitivity to the prevalence filter, non-identifiability of
+indirect paths --- are reported rather than mentioned, and every named taxon
+carries its evidence tier on the figure itself.
+

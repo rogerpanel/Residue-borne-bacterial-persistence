@@ -1,0 +1,230 @@
+% =============================================================================
+% 3. Method and methodology -- the design. Figure 1 is introduced here because
+% it is the map of everything that follows.
+% =============================================================================
+% (continues Materials and methods; the heading opens 02b_problem_methods.tex)
+\subsection{Architecture of the study}
+\label{sec:architecture}
+
+Figure~\ref{fig:framework} is the architecture of the whole study: the evidence
+that enters it, the measurements each destructive sample yields, the parameters
+those measurements support, the coupling step that is the contribution, and the
+decisions the coupling step feeds. It is drawn rather than exported because
+nothing in it is data --- every box is a named stage and every arrow is a claim
+about how two stages relate --- and it is read top to bottom.
+
+Three features of the diagram are deliberate and carry argument.
+
+First, \textbf{antagonism appears once and is wired into the diagram twice}:
+$\dk$ is simultaneously a term in the rate model and an object the decision
+layer acts on, and collapsing those two roles is the conflation this paper
+argues against.
+
+Second, the \textbf{conventional analysis is drawn in, greyed out}, running
+from calendar time straight to $\log_{10} N$. The paper's claim is a
+substitution, and a substitution needs both of its terms visible. The
+comparison belongs in the figure for the same reason the null model belongs in a
+model-selection table.
+
+Third, \textbf{governance is a band across the foot rather than a stage}. The
+censoring discipline, the provenance tags, the collinearity report and the
+evidence tier attached to every network claim are conditions on every layer,
+not a step that happens once.
+
+\begin{figure}[p]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/fig1_framework}}
+  \caption[Architectural framework of the study]{%
+    \textbf{Architectural framework of the study and the relationships among
+    its parts.} Five layers run top to bottom. \textsc{Evidence}: the field
+    litterbag split-plot, the microcosm factorial, the literature extraction
+    (which supplies the comparison, not a measurement), public soil and weather
+    covariates, and the residue-network pipeline transplanted from a fungal to
+    a bacterial pathosystem. \textsc{Measurement}: what one destructive sample
+    yields --- the three-way inoculum partition, residue state, the in-situ
+    environment, and the amplicon series. \textsc{Estimation}: the two-pool
+    mass-loss model that defines the decomposition axis, the six-member
+    censored primary inactivation family, the stage regression for $\log k$,
+    and the community analysis. \textsc{Coupling}: decomposition stage
+    $\rightarrow k(t) \rightarrow \mathrm{d}N/\mathrm{d}t = -k(t)N^{p}
+    \rightarrow N(t) \rightarrow$ time to the detection limit --- the
+    substitution of stage for calendar time, with the conventional path shown
+    greyed out alongside it. \textsc{Decision}: rotation length, tillage
+    placement, the reinterpretation of published culture-based durations, and
+    the candidate antagonists that the SynCom drop-out design would test.
+    Antagonism $\dk = k_{\mathrm{live}} - k_{\gamma\text{-irr}}$ is drawn once
+    and enters twice, as a term in the rate and as an object of the decision.
+    The teal feedback path records that the power simulation is fitted to the
+    inactivation model and then sets the sampling schedule, so the design
+    depends on the analysis it feeds. The dashed band across the foot lists the
+    conditions enforced at every layer.}
+  \label{fig:framework}
+\end{figure}
+
+\subsection{Pathogen, strain and marker}
+\label{sec:strain}
+
+Two candidate systems satisfy the requirements --- a documented residue phase, a
+tractable selective assay and an existing knowledge base. \Xtu{} in wheat straw
+is the stronger choice where a cereal rotation is available: it has a recent
+authoritative synthesis \citep{Xtu2023} and is documented on weedy grasses in
+naturally infected wheat fields \citep{Xtu2021Weeds}, which matters because
+weed and volunteer hosts are the obvious confounder for any residue-only
+account of carry-over. \Xcc{} in brassica residue is the stronger choice where
+the \VBNC{} arm leads, because its \VBNC{} state and \VBNC{} transcriptome are
+both published \citep{XccVBNC1999,XccVBNC2023}.
+
+Selective recovery uses a spontaneous rifampicin-resistant derivative. The
+fitness of the marked derivative must be compared against the wild type both
+\emph{in planta} and in residue, and the comparison reported: rifampicin
+resistance carries known fitness costs, and a decay parameter measured on a
+less fit derivative is a lower bound on the wild-type parameter rather than an
+estimate of it (Supplementary~S3).
+
+Release of any quarantine pathogen requires a licence from the national plant
+protection organisation. Genetically modified marked strains fall under the EU
+deliberate-release regime, whereas spontaneous antibiotic-resistant mutants of
+a quarantine-exempt pathovar are usually treatable as
+non-GM.\footnote{Regulatory classification varies by jurisdiction and must be
+confirmed with the national plant protection organisation before any field
+release.}
+
+\subsection{Field litterbag experiment}
+\label{sec:field}
+
+The design is a split-plot. The whole plot is \textbf{tillage placement} ---
+no-till surface, shallow incorporation at \SIrange{5}{10}{\centi\metre}, deep
+incorporation at \SIrange{20}{25}{\centi\metre}. The sub-plot is residue type
+or host cultivar. The sub-sub-plot is \textbf{mesh size}: \SI{1}{\milli\metre}
+nylon, which retains residue while admitting microfauna, against
+\SI{0.05}{\milli\metre}, which admits microorganisms only. The fauna term is
+not decorative. Earthworms have been shown to reduce \emph{Fusarium} biomass and
+deoxynivalenol in field wheat straw \citep{Wolfarth2011}, so a design that
+excludes mesofauna from every bag measures a different process from the one
+that operates in the field.
+
+Four to five blocks are used. Wherever possible the experiment should be
+\textbf{grafted onto an existing long-term tillage trial}: this inherits twenty
+or more years of treatment history at negligible marginal cost and is the
+single highest-leverage design choice available, because the between-site
+variance component --- an estimand here, not a nuisance --- is otherwise
+estimated from one season of one
+site.\footnote{Whether an existing long-term tillage experiment records
+bacterial disease ratings in reusable form is not established; the Rothamsted
+electronic archive, the global long-term experiment network and the USDA-ARS
+long-term agroecosystem research sites are the candidate entry points.}
+
+Destructive sampling is at \num{0}, \num{14}, \num{30}, \num{60}, \num{120},
+\num{180}, \num{270} and \num{365} days: eight times, log-spaced. The spacing
+is not a convention inherited from the literature. It is the design's main
+power lever, and Section~\ref{sec:power-brief} reports the simulation that
+tests it against the alternative of more replicates at fewer times, at matched
+assay cost.
+
+Covariates recorded at every sampling are ash-corrected gravimetric mass loss;
+residue carbon, nitrogen, $\CN$, lignin and cellulose; and, from in-situ
+loggers, soil temperature and matric potential, from which cumulative
+degree-days and cumulative wet-days are derived. Gap-filling and cross-site
+comparison use reanalysis products, and site soil properties come from a global
+gridded product, both recorded with checksums in the data manifest.
+
+\subsection{Microcosm factorial}
+\label{sec:microcosm}
+
+A full factorial crosses temperature (\num{4}, \num{15}, \num{25},
+\SI{35}{\celsius}) with matric potential (\SIrange{-0.01}{-1.5}{\mega\pascal},
+set by pressure plate or polyethylene glycol) and soil status (natural against
+$\gamma$-irradiated), destructively sampled on its own log-spaced schedule. The
+live/irradiated contrast is the cleanest available operational definition of
+microbiome antagonism, and gives \eqref{eq:deltak}. Sterility of the irradiated
+soil is verified by plating on two media, and the irradiated-only chemistry and
+respiration check is reported alongside the contrast, because the
+irradiation-neutrality assumption is the one on which the whole antagonism arm
+turns.
+
+\subsection{Three-way inoculum partition and assay validation}
+\label{sec:assays}
+
+\begin{table}[tb]
+  \centering
+  \small
+  \caption[The three inoculum pools]{The three inoculum pools, the assay that
+    measures each, and what each does and does not establish. The ordering of
+    the pools is a property of the assays, not an assumption.}
+  \label{tab:pools}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    \textbf{Pool} & \textbf{Assay} & \textbf{What it establishes} \\
+    \midrule
+    Culturable & selective plating of the rif-R derivative; BIO-PCR
+      & capacity to multiply. BIO-PCR restricts signal to cells that grew
+        during a short non-selective enrichment. \\
+    Viable & two-round PMAxx-coupled ddPCR
+      & membrane integrity. One round of propidium monoazide incompletely
+        suppresses dead-cell signal in \emph{Campylobacter}
+        \citep{PMATwoRound2022}; the two-round requirement is carried over
+        here as a hypothesis and checked on the focal organism, not assumed.
+        \\
+    Relic DNA & total ddPCR minus viable, by subtraction
+      & nothing about viability. Free DNA persists after cell death and
+        inflates any qPCR-only estimate of survival. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:pools} sets out the partition. Two choices in it are load-bearing.
+
+\textbf{Droplet digital PCR, not qPCR}, is used in residue and soil: it
+tolerates humic inhibitors and returns absolute copy numbers without a standard
+curve, which matters when the response is the input to an inactivation model
+rather than a presence call.
+
+\textbf{The detection limit is established per matrix} --- residue, soil,
+residue wash --- by spiking dilution series into autoclaved matrix, with
+$\LOD_{95}$ obtained from a probit or logistic fit. This is also what the
+European plant protection organisation's validation standard expects of a
+diagnostic method, and framing the performance characteristics against that
+standard converts a laboratory study into one with phytosanitary-policy
+relevance.\footnote{Cited against the 2014 revision of the standard, which is the
+version consulted.}
+
+\subsection{Amplicon sequencing}
+\label{sec:amplicon}
+
+16S V3--V4 and ITS2 libraries are prepared at \num{0}, \num{1}, \num{3},
+\num{6}, \num{9} and \num{12} months, crossed with burial depth, on
+\textbf{unsterilised field residue}. That last point answers the specific
+criticism the residue-microbiome literature makes of itself: most residue
+studies have used microcosms with sterilised residue, which greatly reduces
+community complexity and therefore cannot speak to competition in the field
+\citep{Kerdraon2019Eco}. Negative extraction controls are included in every
+batch and screened for contaminant taxa; amplicon sequence variants are
+inferred without fixed-length truncation for the ITS region.
+
+\subsection{Reanalysis of a published residue series}
+\label{sec:kerdraon-methods}
+
+The amplicon design above has not been executed. One published dataset can
+nevertheless be made to test the assumption it would test, and is reanalysed
+here rather than cited: \citet{Kerdraon2019Net} deposited the sequence table,
+taxonomy and sample data behind their wheat-residue study, and those samples
+carry a placement contrast --- residue held above ground or in soil contact,
+over two seasons and four sampling dates, inoculated and not.
+
+Counts are filtered to the designed samples, dropping sequencing controls and
+the pre-placement July collection, which precedes the split between placements
+and would confound date with placement if coded as a third level. Samples below
+\num{1000} reads are removed, and amplicon sequence variants present in fewer
+than 2 per cent of samples. Counts are transformed by centred log ratio with a
+pseudocount of \num{0.5} and compared by Aitchison distance. Terms are tested
+marginally, each adjusted for the others, so that the placement term cannot
+borrow variance from the date term; permutations are constrained within season,
+because the two seasons are separate residue cohorts. Dispersion is tested
+separately, because a permutational analysis of variance cannot distinguish a
+shift in location from a difference in spread. The filtering thresholds and the
+distance measure are varied as a sensitivity analysis, reported with the result
+rather than held back.
+
+The authors' own analysis scripts are not run. Only their data objects are
+read, and the question put to them is not theirs.
+

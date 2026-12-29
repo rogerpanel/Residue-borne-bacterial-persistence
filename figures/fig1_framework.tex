@@ -1,0 +1,323 @@
+% =============================================================================
+% Figure 1 -- the architectural framework of the study.
+%
+% Five horizontal layers, read top to bottom:
+%
+%   EVIDENCE -> MEASUREMENT -> ESTIMATION -> COUPLING -> DECISION
+%
+% plus three elements that are deliberately NOT layers:
+%
+%   * ANTAGONISM, drawn once and wired into the diagram twice, because
+%     dk = k_live - k_irradiated is simultaneously a term in the rate model and
+%     an object the decision layer acts on; averaging the two roles together is
+%     exactly the conflation the paper argues against;
+%   * the CONVENTIONAL PATH, drawn greyed-out alongside the coupling chain,
+%     because the paper's claim is a substitution -- stage in place of calendar
+%     time -- and a substitution needs both terms visible;
+%   * GOVERNANCE, a band across the foot, because the censoring discipline, the
+%     provenance tags, the collinearity report and the evidence tier on every
+%     network claim are conditions on every layer rather than a stage.
+%
+% Drawn in TikZ rather than exported from R because nothing in it is data:
+% every box is a named stage and every arrow is a claim about how two stages
+% relate. Keeping it as code means it is edited together with the argument.
+%
+% LAYOUT NOTES (read before moving anything):
+%   - Arrow labels sit in the gaps between chain nodes. Those gaps are set by
+%     CHAINGAP below; shrinking it makes the labels overfull and TeX then draws
+%     a black rule where the label should be. If a label is widened, widen the
+%     gap with it.
+%   - The chain -> decision arrows run along a horizontal bus BELOW the
+%     antagonism node, so the two never cross.
+%   - The picture is scaled once by the caller (\resizebox to the text width),
+%     so no node geometry needs re-tuning when the target width changes.
+% =============================================================================
+\begin{tikzpicture}[
+    font=\sffamily,
+    >={Stealth[length=2.2mm,width=1.5mm]},
+    % ---- node styles, one per layer: the layer of any box is legible from its
+    % ---- appearance alone, not only from its position.
+    stage/.style={
+      draw=phytoSlate, line width=0.5pt, rounded corners=1.2pt,
+      align=center, inner sep=2.6pt, font=\scriptsize,
+      text width=27mm, minimum height=10mm},
+    evidence/.style={stage, fill=phytoLight, draw=phytoBlue},
+    measure/.style={stage, fill=white, draw=poolCult, text width=31mm,
+                    minimum height=13mm},
+    estim/.style={stage, fill=phytoPaper, draw=phytoTeal, text width=33mm,
+                  minimum height=15mm},
+    couple/.style={stage, fill=white, draw=phytoPlum, text width=24mm,
+                   minimum height=12mm},
+    decide/.style={stage, fill=phytoLight, draw=phytoRust, text width=33mm,
+                   minimum height=12mm},
+    layerlab/.style={font=\scriptsize\bfseries, align=right, text width=22mm,
+                     anchor=east, text=phytoSlate},
+    flow/.style={->, phytoSlate, line width=0.55pt},
+    % The chain arrows carry a white halo so that the lines which have to cross
+    % them -- the conventional path and the antagonism wiring -- read as
+    % passing underneath rather than joining.
+    chain/.style={->, phytoPlum, line width=0.9pt,
+                  preaction={draw=white, line width=2.2pt}},
+    twice/.style={->, phytoRust, line width=0.8pt, dashed},
+    feed/.style={->, phytoTeal, line width=0.8pt, densely dashed},
+    ghost/.style={->, phytoGrey, line width=0.7pt, densely dotted},
+    % NOTE: `text=` and not `color=`. In TikZ `color=` sets the fill as well as
+    % the text colour, so `fill=white, color=phytoSlate` yields a solid slate
+    % rectangle and every arrow label disappears into a black bar.
+    arrowlab/.style={font=\tiny, inner sep=1.2pt, fill=white, draw=none,
+                     text=phytoSlate, align=center},
+  ]
+
+% Horizontal gap between the coupling-chain nodes. The arrow labels live here.
+\def\CHAINGAP{13mm}
+
+% =========================================================================
+% LAYER 1 -- EVIDENCE. What goes in, and from where.
+% =========================================================================
+\node[evidence] (field) {\textbf{Field litterbag\\split-plot}\\[1pt]
+  \tiny tillage placement $\times$\\residue type $\times$ mesh,\\
+  8 destructive times};
+\node[evidence, right=5mm of field] (micro) {\textbf{Microcosm\\factorial}\\[1pt]
+  \tiny $T \times \psi_m \times$\\live \textbar{} $\gamma$-irradiated soil};
+\node[evidence, right=5mm of micro] (lit) {\textbf{Literature\\extraction}\\[1pt]
+  \tiny residue-survival series,\\double-extracted,\\
+  \textit{no fitted parameter found}};
+\node[evidence, right=5mm of lit] (pub) {\textbf{Public covariates}\\[1pt]
+  \tiny SoilGrids 250\,m,\\AgERA5 \textbar{} CHIRPS,\\checksummed};
+\node[evidence, right=5mm of pub] (netprior)
+  {\textbf{Residue-network\\prior}\\[1pt]
+  \tiny wheat-residue pipeline,\\transplanted to a\\\textit{bacterial} pathosystem};
+
+\node[layerlab] at ($(field.west)+(-3mm,0)$) {EVIDENCE\\[-1pt]\textmd{\tiny what goes in}};
+
+% =========================================================================
+% LAYER 2 -- MEASUREMENT. What one destructive sample yields.
+% =========================================================================
+\node[measure, below=13mm of field.south west, anchor=north west] (partition)
+  {\textbf{Three-way inoculum partition}\\[1pt]
+   \tiny culturable (plating / BIO-PCR)\\
+   viable (two-round PMAxx-ddPCR)\\
+   relic DNA (total $-$ viable)};
+\node[measure, right=6mm of partition] (chem)
+  {\textbf{Residue state}\\[1pt]
+   \tiny ash-corrected mass remaining,\\
+   C, N, $\CN$, lignin, cellulose};
+\node[measure, right=6mm of chem] (loggers)
+  {\textbf{In-situ environment}\\[1pt]
+   \tiny soil $T$ and $\psi_m$ loggers\\
+   $\rightarrow$ cumulative $\DD$, $\WD$};
+\node[measure, right=6mm of loggers] (amplicon)
+  {\textbf{Residue microbiome}\\[1pt]
+   \tiny 16S V3--V4 and ITS2,\\
+   6 months $\times$ burial depth,\\
+   negative controls in every batch};
+
+\node[layerlab] at ($(partition.west)+(-3mm,0)$)
+  {MEASUREMENT\\[-1pt]\textmd{\tiny one sample,\\four read-outs}};
+
+% =========================================================================
+% LAYER 3 -- ESTIMATION. Observations into parameters.
+% =========================================================================
+\node[estim, below=18mm of partition.south west, anchor=north west] (massfit)
+  {\textbf{Mass-loss model}\\[1pt]
+   \tiny single vs double exponential\\[1pt]
+   $M(t)=f_{\ell}e^{-k_{f}t}+(1-f_{\ell})e^{-k_{s}t}$\\[1pt]
+   $\rightarrow$ the decomposition axis};
+\node[estim, right=6mm of massfit] (primary)
+  {\textbf{Primary inactivation models}\\[1pt]
+   \tiny log-linear, $+$tail, Weibull--Mafart,\\
+   Weibull--Peleg, biphasic, Geeraerd\\
+   \textit{left-, right- and interval-censored}\\[1pt]
+   $\rightarrow\ \delta,\ p,\ N_{\mathrm{res}}$};
+\node[estim, right=6mm of primary] (stage)
+  {\textbf{Stage regression}\\[1pt]
+   \tiny $\log k = \beta_0 + \beta_M \mrem + \beta_{\CN}\CN$\\
+   $+\,\beta_z z + \beta_{\DD}\DD + \beta_{\WD}\WD$\\
+   \textit{random field, block, replicate}\\[1pt]
+   $\rightarrow$ $k$ as a function of stage};
+\node[estim, right=6mm of stage] (comm)
+  {\textbf{Community analysis}\\[1pt]
+   \tiny CLR, Aitchison, PERMANOVA;\\
+   ANCOM-BC2 with \texttt{corncob},\\
+   \texttt{DESeq2} as mandated checks;\\
+   SpiecEasi / SPRING networks};
+
+\node[layerlab] at ($(massfit.west)+(-3mm,0)$)
+  {ESTIMATION\\[-1pt]\textmd{\tiny parameters}};
+
+% =========================================================================
+% LAYER 4 -- COUPLING. The substitution that is the contribution.
+% =========================================================================
+\node[couple, below=26mm of massfit.south west, anchor=north west] (stageax)
+  {\textbf{Decomposition\\stage}\\[1pt] $\mrem,\ \CN,\ z,\ \DD,\ \WD$};
+\node[couple, right=\CHAINGAP of stageax] (kt)
+  {\textbf{Time-varying rate}\\[1pt] $k(t)$};
+\node[couple, right=\CHAINGAP of kt] (ode)
+  {\textbf{Coupled ODE}\\[1pt] $\dfrac{dN}{dt}=-k(t)N^{p}$};
+\node[couple, right=\CHAINGAP of ode] (traj)
+  {\textbf{Inoculum\\trajectory}\\[1pt] $N(t \mid \text{placement})$};
+\node[couple, right=\CHAINGAP of traj] (tlod)
+  {\textbf{Time to $\LOD$}\\[1pt] and to $4\log_{10}$};
+
+\node[layerlab] at ($(stageax.west)+(-3mm,0)$)
+  {COUPLING\\[-1pt]\textmd{\tiny the substitution}};
+
+% The conventional path, drawn deliberately plain and grey: calendar time
+% straight to log N, with no stage term in between. It is the comparison the
+% paper beats, and it belongs in the figure for the same reason the null model
+% belongs in the model-selection table.
+% Width and offset are both load-bearing: the box sits in the lower half of
+% the estimation-to-coupling gap, and the primary -> coupled-ODE descent comes
+% down at ode.north west. A wider or unshifted box is drawn straight through
+% that arrow.
+\node[stage, draw=phytoGrey, fill=white, text=phytoGrey, text width=26mm,
+      minimum height=7mm, font=\tiny, above=3mm of ode.north, anchor=south,
+      xshift=5mm] (convpath)
+  {\textbf{Conventional analysis}\\
+   calendar time $\rightarrow \log_{10}N$,\\ placement as a factor};
+\draw[ghost] (convpath.east) -| (traj.north)
+  node[arrowlab, pos=0.28, anchor=south, text=phytoGrey]
+  {the model being beaten};
+
+% =========================================================================
+% ANTAGONISM -- one estimand, two roles.
+% =========================================================================
+\node[stage, fill=white, draw=phytoRust, line width=0.8pt, text width=46mm,
+      minimum height=10mm, below=14mm of ode.south, anchor=north] (dk)
+  {\textbf{Antagonism as an estimand}\\[1pt]
+   \tiny $\dk = k_{\mathrm{live}} - k_{\gamma\text{-irr}}$,
+   over $T \times \psi_m$\\
+   \textit{interaction expected, not a main effect}};
+
+\draw[twice] (dk.west) .. controls +(-20mm,0) and +(0,-13mm) .. (kt.south)
+  node[arrowlab, pos=0.62, anchor=east, xshift=-0.5mm]
+  {biotic share\\of $k$};
+\draw[twice] (dk.east) .. controls +(22mm,0) and +(0,-13mm) .. (tlod.south)
+  node[arrowlab, pos=0.60, anchor=west, xshift=0.5mm]
+  {where antagonism\\is active};
+
+% =========================================================================
+% LAYER 5 -- DECISION. What a reader can do differently.
+% =========================================================================
+\node[decide, below=18mm of dk.south west, anchor=north west, xshift=-40mm]
+      (rotation)
+  {\textbf{Rotation length}\\[1pt]
+   \tiny non-host years to hold inoculum\\below the epidemic threshold};
+\node[decide, right=6mm of rotation] (till)
+  {\textbf{Tillage placement}\\[1pt]
+   \tiny burial as an inoculum lever,\\
+   weighed against soil carbon};
+\node[decide, right=6mm of till] (cultcorr)
+  {\textbf{Culturability correction}\\[1pt]
+   \tiny published durations reread as\\
+   bounds on culturability, not survival};
+\node[decide, right=6mm of cultcorr] (syncom)
+  {\textbf{Candidate antagonists}\\[1pt]
+   \tiny screened only; SynCom drop-out\\
+   named as the interventional step};
+
+\node[layerlab] at ($(rotation.west)+(-3mm,0)$)
+  {DECISION\\[-1pt]\textmd{\tiny what changes}};
+
+% =========================================================================
+% ARROWS -- evidence into measurement.
+% =========================================================================
+\draw[flow] (field.south) -- ++(0,-4mm) -| (partition.north);
+\draw[flow] (field.south) -- ++(0,-4mm) -| (chem.north);
+\draw[flow] (field.south) -- ++(0,-4mm) -| (amplicon.north);
+\draw[flow] (micro.south) -- ++(0,-7mm) -| ([xshift=10mm]partition.north);
+\draw[flow] (pub.south)   -- ++(0,-4mm) -| (loggers.north);
+\draw[flow] (netprior.south) -- ++(0,-7mm) -| ([xshift=11mm]amplicon.north);
+
+% The literature extraction does not supply a measurement; it supplies the
+% comparison against which the fitted parameters are the novelty claim, so it
+% enters at estimation and again at the decision layer.
+% This bus runs BELOW the three measurement buses (at -4, -6 and -7mm from the
+% measurement row) rather than across them; at a shared height the arrow
+% labels are overdrawn by whichever line is stroked last.
+\draw[flow] (lit.east) -- ++(2.5mm,0) |- ([yshift=4mm]primary.north east)
+  node[arrowlab, pos=0.60, anchor=south] {prior durations, as bounds};
+\draw[flow] ([yshift=4mm]primary.north east) -- (primary.north east);
+
+% =========================================================================
+% ARROWS -- measurement into estimation.
+% =========================================================================
+\draw[flow] (partition.south) -- ++(0,-6mm) -| (primary.north);
+\draw[flow] (chem.south)      -- ++(0,-4mm) -| (massfit.north);
+\draw[flow] (chem.south)      -- ++(0,-4mm) -| ([xshift=10mm]stage.north);
+\draw[flow] (loggers.south)   -- ++(0,-7mm) -| (stage.north);
+\draw[flow] (amplicon.south) -- ++(0,-6mm) -| (comm.north);
+
+% =========================================================================
+% ARROWS -- estimation into the chain.
+% =========================================================================
+\draw[flow] (massfit.south) -- (stageax.north);
+\draw[flow] (stage.south)   -- ++(0,-6mm) -| (kt.north);
+\draw[flow] (primary.south) -- ++(0,-10mm) -| (ode.north west)
+  node[arrowlab, pos=0.26, anchor=south] {$p$, $\sigma$, censoring};
+\draw[flow] (comm.east) -- ++(4mm,0) |- ([yshift=4mm]syncom.north east)
+  node[arrowlab, pos=0.86, anchor=south] {candidates only};
+
+% =========================================================================
+% THE CHAIN -- each arrow labelled with the quantity it carries.
+% =========================================================================
+\draw[chain] (stageax) -- node[arrowlab]{$\log k$}            (kt);
+\draw[chain] (kt)      -- node[arrowlab]{rate at $t$}         (ode);
+\draw[chain] (ode)     -- node[arrowlab]{integrate}           (traj);
+\draw[chain] (traj)    -- node[arrowlab]{threshold\\crossing} (tlod);
+
+% =========================================================================
+% ARROWS -- the chain into the decision layer, along a bus that passes BELOW
+% the antagonism node so the two never cross.
+% =========================================================================
+% The bus height is defined FROM the decision row, so that moving the decision
+% row cannot leave the drop-arrows hanging short of the bus.
+\coordinate (bus) at ($(rotation.north)+(0,8mm)$);
+\draw[flow, -] (tlod.south) -- (tlod.south |- bus);
+\draw[flow, -] (rotation.north |- bus) -- (tlod.south |- bus);
+\foreach \t in {rotation,till,cultcorr,syncom}{%
+  \draw[flow] (\t.north |- bus) -- (\t.north);}
+
+% The three-way partition reaches the decision layer directly as well: the
+% culturable-to-viable gap is what reinterprets the published durations, and it
+% does not pass through the coupling chain to do so.
+\coordinate (gapbus) at ($(rotation.south)+(0,-5mm)$);
+\draw[flow, -] (partition.south west) -- ++(0,-6mm) -- ++(-30mm,0) |- (gapbus);
+\draw[flow, -] (gapbus) -- (cultcorr.south |- gapbus)
+  node[arrowlab, pos=0.62, anchor=north]
+  {culturable-to-viable gap: the literature's durations reread};
+\draw[flow] (cultcorr.south |- gapbus) -- (cultcorr.south);
+
+% =========================================================================
+% FEEDBACK -- the power simulation is fitted to the inactivation model and then
+% sets the sampling schedule, so the design depends on the analysis it feeds.
+% Without this arrow the diagram reads as a one-pass pipeline.
+% =========================================================================
+% Routed over the top of the evidence row rather than into its side: entering
+% micro.east horizontally would drive the return path through the literature
+% and public-covariate boxes.
+\coordinate (fbright) at ($(tlod.east)+(11mm,0)$);
+\coordinate (fbtop)   at ($(micro.north)+(0,17mm)$);
+\draw[feed] (tlod.east) -- (tlod.east -| fbright) |- (fbtop)
+  node[arrowlab, pos=0.88, anchor=south, align=center]
+  {power simulation sets the sampling times, not the replicate count};
+\draw[feed] (fbtop) -- (micro.north);
+
+% =========================================================================
+% GOVERNANCE -- conditions on every layer, not a stage of the pipeline.
+% =========================================================================
+\node[draw=phytoGrey, dashed, line width=0.5pt, rounded corners=2pt,
+      fill=white, inner sep=3pt, font=\tiny, align=center,
+      text width=188mm, below=16mm of rotation.south west, anchor=north west,
+      xshift=-4mm] (gov)
+  {\textbf{\scriptsize Governance, enforced at every layer}\\[2pt]
+   provenance tagging \provPublic\ \provPrior\ \provUnverified\ \;$\cdot$\;
+   ``not detected after $t$'' carried as censored data, never as a zero and
+   never dropped \;$\cdot$\;
+   non-convergence reported per cell, not silently excluded \;$\cdot$\;
+   collinearity among stage covariates reported as variance inflation, with the
+   model interpreted jointly \;$\cdot$\;
+   every network claim labelled with its evidence tier \;$\cdot$\;
+   every output stamped \textsf{SIMULATED} / \textsf{PRIORS\_ONLY} / \textsf{REAL}};
+
+\end{tikzpicture}

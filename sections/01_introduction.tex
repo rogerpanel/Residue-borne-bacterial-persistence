@@ -1,0 +1,150 @@
+% =============================================================================
+% 1. Introduction -- four paragraphs, each with one job.
+% =============================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{The practice has outrun the evidence}
+
+Conservation agriculture has made residue retention the global default
+\citep{Kassam2022}, and residue retention is now written into the agronomic
+advice, the subsidy schemes and the soil-carbon accounting of most temperate
+cropping systems. The case for it ---
+erosion control, water retention, soil organic matter --- is strong and is not
+in dispute here.
+
+What is in dispute is how well the disease consequence of that practice is
+quantified. Crop residues are explicitly conceptualised as \emph{``an ecotone
+between plant and soil''} whose microbiome governs pathogen persistence
+\citep{Kerdraon2019Eco}. That framing is right, and the evidence assembled
+behind it is almost entirely fungal: the review that establishes it reports no
+bacterial survival durations at all. The newest dedicated synthesis declares
+its scope in its own title --- \emph{Breaking the brown bridge for
+residue-borne \textbf{fungal} disease control in broadacre agricultural
+systems. A review} \citep{BrownBridge2026}.\footnote{Record verified against
+the Crossref registry: \emph{Agronomy for Sustainable Development} \textbf{46},
+article~5, 2026. The claim made here rests on the title alone, which is what is
+quoted; the full text was not read, so nothing about the review's contents is
+asserted. Two of its seven authors also wrote the residue-microbiome reviews
+cited above, so the restriction to fungi is a scope decision by the same group
+rather than an oversight by a different one.} The
+consequence is plain: a global practice has built a potential inoculum bridge
+for residue-borne bacteria, and the literature has never evaluated it
+quantitatively.
+
+\subsection{What is and is not known about bacteria in residue}
+
+Residue survival is documented across a broad set of bacterial plant
+pathogens --- \Xtu{} in cereal straw, \Xcc{} in brassica residue
+\citep{Xcc2019Debris,Xcc2021Soil}, \Xcu{} in cucurbit debris \citep{Xcu2021},
+\Xvv{} in maize residue \citep{Xvv2024}, \Cmm{} in tomato stems
+\citep{Fatmi2002,Vega2016}, \Cff{} and \Rsol{}. The literature exists; it is
+nonetheless unusable as a quantitative base, for two reasons that compound.
+
+First, the studies are single-pathosystem and single-site, and report
+incommensurable responses: recovery as presence or absence, $\log_{10}$ CFU per
+gram of dry residue, and qPCR copies with or without viability gating cannot be
+pooled without a link function nobody has specified. Second, and decisively,
+\emph{no study reports a fitted decay parameter}: no $D$-value, no half-life, no Weibull
+$\delta$ and $p$, no estimated time to extinction, for any phytopathogenic
+bacterium in crop residue.\footnote{This absence was tested rather than asserted. The search
+recorded in Supplementary Methods~\ref{sup:novelty} was run on 28~December
+2026: 23 queries against the Crossref and PubMed registries returned 1032
+records, 677 of them unique. Twelve passed a title and abstract screen as
+residue-survival studies, and none reports a fitted decay parameter. The claim
+is bounded by that search and by the screen rules published with it.} Published
+durations are therefore statements about the longest interval at which somebody
+happened to sample and still recover the organism, which is a design artefact
+as much as a biological quantity.
+
+\subsection{Two mechanistic gaps}
+
+The gap is not merely a bookkeeping problem. It hides two tractable mechanistic
+questions.
+
+\paragraph{Gap A: the response is measured against the wrong axis.} Pathogen
+survival in residue is known to fall with the \emph{degree of residue
+degradation} and with the amount of residue buried or exported
+\citep{Kerdraon2019Eco}. Yet no published model couples a residue mass-loss
+function to a phytobacterial inoculum-decline function, which is what that
+observation calls for. The mass-loss half of the coupling is on firm ground:
+burial accelerated soybean debris mass loss by roughly ten percentage points
+over six months (\SI{44.4}{\percent} conventional against \SI{34.9}{\percent}
+no-till in 1998; \SI{48.2}{\percent} against \SI{39.0}{\percent} in 1999
+\citealp{Almeida2001}), and wheat-straw litterbags in a climate-manipulation
+facility lost \SI{56}{\percent} of their mass under ambient and
+\SI{62}{\percent} under a future climate over \num{420} days, with the decay
+constant significantly higher under the future climate \emph{only} in the
+\SIrange{0}{60}{\day} phase \citep{GCEF2022} --- a two-pool signature. Both
+anchors come from systems containing no bacterial pathogen. The pathogen half
+of the coupling is the part that does not exist.
+
+\paragraph{Gap B: ``survival'' is conflated with ``culturability''.}
+Viable-but-non-culturable states make culture-based decay curves
+non-equivalent to viability curves. \Xcc{} has a documented \VBNC{} state
+\citep{XccVBNC1999} with a published \VBNC{} transcriptome
+\citep{XccVBNC2023}; \Cmm{} has been detected in the \VBNC{} state from tomato
+seed by improved qPCR \citep{CmmVBNC2018}; and viability droplet digital PCR
+has detected \VBNC{} \Eamy{} in apple bark \citep{EamyVBNC2024}. A single round
+of propidium monoazide treatment is documented as \emph{incompletely}
+suppressing dead-cell signal, two rounds being needed for complete suppression
+--- a result established in \emph{Campylobacter} rather than in a plant
+pathogen \citep{PMATwoRound2022}, and therefore one this protocol validates on
+the focal organism rather than assumes. A
+survival duration obtained by plating is therefore a bound on culturability,
+and the distance between that bound and viability has never been measured in
+residue.
+
+\subsection{This study}
+
+We address both gaps with one design and one model.
+
+\begin{enumerate}
+  \item We regress inactivation rate on \textbf{decomposition stage} rather
+    than on calendar time, and report fitted decay parameters for a
+    phytopathogenic bacterium in residue.
+  \item We partition inoculum \textbf{three ways at every sampling} ---
+    culturable, viable-non-culturable, relic DNA --- so that the three pools
+    have separate trajectories and the culturable-to-viable gap becomes a
+    measured quantity.
+  \item We define microbiome antagonism \textbf{operationally}, as
+    $\dk = k_{\mathrm{live}} - k_{\gamma\text{-irr}}$, and screen candidate
+    antagonists by transplanting a published residue-network pipeline
+    \citep{Kerdraon2019Net} to a \emph{bacterial} residue pathosystem for the
+    first time.
+\end{enumerate}
+
+\noindent Three predictions follow, each falsifiable by the design.
+(i)~Stage-based models outperform time-based models.
+(ii)~Burial accelerates decline, because most residue-borne bacteria are
+rain-splash dispersed from residue surfaces and are therefore functionally
+surface rather than soilborne pathogens --- a prediction the soybean debris
+contrast motivates \citep{Almeida2001} but which has never been tested for
+bacteria.
+(iii)~The culturable pool falls fastest, the relic DNA pool slowest.
+
+% -----------------------------------------------------------------------
+% ACTION REQUIRED BEFORE SUBMISSION
+% Replace figures/photo/fig1_photo_PLACEHOLDER.png with the photograph, keep
+% the landscape aspect, and complete the Photocredit. ASD requires a colour
+% photograph as Figure 1, in the introduction, that shows the subject to a
+% general readership; the placeholder exists only so the document compiles.
+% -----------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/photo/fig1_photo_PLACEHOLDER.png}
+  \caption[Wheat residue on the soil surface after harvest]{%
+    \textbf{Retained cereal residue, the habitat this paper is about.}
+    Straw left on the surface after harvest under a conservation-agriculture
+    regime: the substrate on which a bacterial plant pathogen either persists
+    to the next host or does not, and whose rate of decomposition this paper
+    argues is the axis along which that decline should be measured.
+    (Photocredit: [NAME])}
+  \label{fig:photo}
+\end{figure}
+
+Section~\ref{sec:methods} gives the design. Section~\ref{sec:analysis} gives the
+models. Section~\ref{sec:results} reports what the framework returns, including
+two results about the estimator that hold independently of the data, and
+Section~\ref{sec:discussion} sets out what a grower, a breeder and a
+phytosanitary authority would each do differently.

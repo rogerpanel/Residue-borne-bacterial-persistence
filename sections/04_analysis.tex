@@ -1,0 +1,135 @@
+% =============================================================================
+% 4. Analysis and models. Every equation the paper uses, in the order the
+% pipeline applies them, with the estimator for each.
+% =============================================================================
+% (continues Materials and methods; the former section heading is now a
+%  subsection sequence under it)
+\label{sec:analysis}
+
+\subsection{The decomposition axis}
+\label{sec:massloss}
+
+Before stage can be used as a predictor it has to be estimated. Residue mass
+remaining is fitted as both a single and a double exponential,
+\begin{align}
+  \mrem(t) &= 100\,e^{-k t}, \label{eq:single}\\
+  \mrem(t) &= 100\,\bigl[\, f_{\ell}\,e^{-k_{f} t}
+              + (1 - f_{\ell})\,e^{-k_{s} t} \,\bigr], \label{eq:double}
+\end{align}
+with $f_{\ell}$ the labile fraction and $k_{f}, k_{s}$ the fast and slow pool
+rates. The double exponential is the \emph{a priori} favourite rather than the
+better-fitting alternative chosen after the fact: the climate-manipulation
+litterbag study found the decay constant to differ between treatments only in
+the \SIrange{0}{60}{\day} phase \citep{GCEF2022}, and a single-pool model
+cannot represent a phase-dependent rate at all. Selection is by AIC within each
+placement $\times$ residue-type cell, and both curves are plotted so the reader
+sees the comparison rather than its outcome.
+
+\subsection{Primary inactivation models, with censoring}
+\label{sec:primary}
+
+Six primary models are fitted to every placement $\times$ partition series,
+with parameterisations following the standard set in predictive microbiology:
+log-linear; log-linear with tail; Weibull--Mafart; Weibull--Peleg; biphasic;
+and Geeraerd. We expect log-linear-with-tail or biphasic to win \emph{on
+mechanistic grounds} --- a \VBNC{} or physically protected sub-population
+persists --- and say so in advance so that the model-selection result is a test
+rather than a description.\footnote{The same search looked for any application of these tools to a
+plant pathogen. Of 158 unique records reaching the screen, none paired an
+inactivation-modelling term with a plant-pathogen term: the literature on
+\textsf{GInaFiT}, Weibull--Mafart and Geeraerd models is food microbiology and
+reliability engineering --- thermal sterilisation, bacterial spores, materials
+failure --- and the transfer to phytopathology appears not to have been made.}
+
+Censoring is handled in the likelihood rather than by imputation. For a series
+with observations $y_{i}$ at times $t_{i}$ and model mean $\mu(t; \bm{\theta})$,
+\begin{equation}
+  \ell(\bm{\theta}, \sigma)
+  = \sum_{i \in \mathcal{U}} \log \phi\!\left(
+      \frac{y_{i} - \mu(t_{i};\bm{\theta})}{\sigma}\right)
+    - |\mathcal{U}| \log \sigma
+  + \sum_{i \in \mathcal{C}} \log \Phi\!\left(
+      \frac{\LOD - \mu(t_{i};\bm{\theta})}{\sigma}\right),
+  \label{eq:censlik}
+\end{equation}
+where $\mathcal{U}$ indexes uncensored observations and $\mathcal{C}$ those at
+or below the detection limit. The second sum is the whole point: ``not detected
+at $t$'' contributes the probability that the true value lies below $\LOD$,
+which is information, whereas substituting $\LOD$, $\LOD/2$ or zero for those
+observations is not. Discarding them is the dominant analytical error in this
+literature and it biases every reported duration downward.
+
+Time to non-detection is additionally analysed as an interval-censored
+survival problem: destructive sampling means the event is known only to lie
+between the last positive and the first negative sampling, which is exactly an
+interval-censored observation and not a right-censored one. Parametric
+accelerated-failure-time fits give a second, distributional view of the same
+quantity (Supplementary~S4).
+
+Non-convergence is reported per cell. A cell that did not converge is recorded
+as such in the model-selection table rather than dropped, because dropping it
+silently conditions the reported parameter distribution on convergence.
+
+\subsection{The coupling step}
+\label{sec:coupling}
+
+The coupling is estimated in three stages, each of which is checkable on its
+own.
+
+\paragraph{Stage 1: plug-in rates.} From the observed trajectory of each
+experimental unit, an instantaneous rate is formed at each interval,
+\begin{equation}
+  \hat{k} = -\ln(10)\,\frac{\Delta \log_{10} N}{\Delta t}\;
+            \bar{n}^{\,1-p},
+  \label{eq:plugin}
+\end{equation}
+with $\bar{n}$ the interval-midpoint inoculum normalised by the inoculation
+dose, so that $\hat k$ is dose-independent and comparable across studies.
+Intervals shorter than \SI{30}{\day} are excluded from Stage 1: over two weeks
+the true change in $\log_{10}N$ is of the same order as the assay noise, so
+$\Delta \log_{10} N / \Delta t$ from short intervals is dominated by
+measurement error and the plug-in rates are attenuated towards zero. Intervals
+with a censored endpoint are also excluded here, and recovered in Stage 3,
+which uses all the data including the censored points.
+
+\paragraph{Stage 2: the contrast the paper rests on.} Two linear models are
+fitted to $\log \hat k$ --- one on calendar time, one on the stage vector of
+\eqref{eq:stage} --- and compared by $R^{2}$, AIC and BIC. Variance inflation
+factors are computed for the stage covariates and reported, and a reduced stage
+model containing only mass remaining and depth is fitted alongside, so that the
+reader can see how much of the stage model's advantage survives the removal of
+its collinear terms. Random effects for field and block are added by restricted
+maximum likelihood, which makes the between-field standard deviation of
+$\log k$ an estimated quantity rather than residual variance.
+
+\paragraph{Stage 3: the joint fit.} Stages 1 and 2 are a plug-in estimator and
+inherit the bias of a two-step procedure. The whole system
+\eqref{eq:ratemodel}--\eqref{eq:decline} is therefore refitted as one censored
+maximum-likelihood problem, in which $\bm{\beta}$, $p$, $N_{0}$ and $\sigma$
+are estimated together and every unit's own covariate trajectory enters through
+\eqref{eq:closedform}. Per-unit covariate paths are built by monotone
+interpolation of the measured covariates, so the rate can be evaluated at
+arbitrary $t$ and not only at sampling times.
+
+\subsection{Power}
+\label{sec:power-model}
+
+Power is obtained by simulation, not from closed-form formulae: the response is
+left-censored and the decay curve is non-linear, so a $t$-test power
+calculation on $\log$ CFU would be wrong in two ways at once. Data are
+simulated under an $H_{1}$ rate ratio, refitted with the same censored mixed
+model used for the real analysis, and rejections counted. The test is a
+likelihood-ratio test of the treatment $\times$ time interaction, with the
+block effect integrated out by Gauss--Hermite quadrature.
+
+$H_{1}$ is parameterised as a \textbf{ratio of decay rates} rather than as an
+effect size in log units, because no published decay parameter exists to anchor
+a minimum detectable effect on.\footnote{Because no published decay parameter exists for this system,
+the minimum detectable effect cannot be anchored to prior data. $H_{1}$ is
+therefore declared as a rate ratio and defended as agronomically meaningful,
+which is the honest alternative to deriving an effect size from a literature
+that does not exist.} A rate ratio
+of \num{1.5} means the buried treatment loses inoculum half again as fast,
+which shortens time to the detection limit by roughly a third --- the difference
+between needing one non-host season and needing two. That is the unit in which
+a reviewer can disagree with the assumption, which is the point of choosing it.

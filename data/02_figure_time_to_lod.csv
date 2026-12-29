@@ -1,0 +1,10 @@
+group,best_model,t_4log_days,t_to_LOD_days,placement,partition,placement_id,partition_id,months_to_LOD,months_to_4log
+surface/culturable,weibull_mafart,211.801211800531,255.893700834307,surface,culturable,1,1,8.40649477116644,6.95798987518169
+shallow/culturable,weibull_mafart,140.922736509314,171.831497065882,shallow,culturable,2,1,5.6449243451341,4.62952485247418
+deep/culturable,weibull_mafart,92.0889370046148,114.76525607375,deep,culturable,3,1,3.7702120917789,3.02526074259576
+surface/viable,weibull_mafart,214.420503838456,261.478421795872,surface,viable,1,2,8.58996129421393,7.0440375768218
+shallow/viable,weibull_mafart,142.288791649601,173.948056395509,shallow,viable,2,2,5.71445651759229,4.67440182817347
+deep/viable,weibull_mafart,93.3840255140131,116.648232327922,deep,viable,3,2,3.83207070722477,3.06780635722776
+surface/total_dna,loglin_tail,nan,nan,surface,total_dna,1,3,nan,nan
+shallow/total_dna,biphasic,nan,nan,shallow,total_dna,2,3,nan,nan
+deep/total_dna,biphasic,nan,nan,deep,total_dna,3,3,nan,nan

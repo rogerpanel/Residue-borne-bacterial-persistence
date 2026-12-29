@@ -1,0 +1,72 @@
+% =============================================================================
+% Figure 5 -- residue community succession and where antagonism is active.
+%
+% Panel a is the ordination with the block-mean trajectory drawn over the
+% sample cloud: 180 points do not show a direction, six connected means do.
+% Panel b is the biotic SHARE of inactivation, which is the quantity that says
+% whether the biology matters in a given cell -- the difference alone does not.
+% The share is unbounded below (it is a ratio of two fitted rates), so the axis
+% is cut at -4 and that cut is stated in the caption rather than hidden.
+%
+% \addplot calls are unrolled rather than looped: see fig2_decomposition.tex.
+% =============================================================================
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={group size=2 by 1, horizontal sep=20mm},
+    phyto, width=64mm, height=48mm,
+  ]
+
+% ------------------------------------------------------- (a) Aitchison PCA --
+\nextgroupplot[
+  title={\textbf{a}\quad Aitchison PCA of the residue community},
+  xlabel={PC1 (\PCOneVar\,\% of variance)},
+  ylabel={PC2 (\PCTwoVar\,\%)},
+  legend style={at={(0.97,0.95)}, anchor=north east},
+]
+\addplot[placeSurface, only marks, mark=*, mark size=0.6pt, forget plot,
+         mark options={fill opacity=0.3, draw opacity=0.3},
+         discard if not={placement_id}{1}]
+  table[x=PC1, y=PC2, col sep=comma] {data/03_figure_pca_scores.csv};
+\addplot[placeShallow, only marks, mark=square*, mark size=0.6pt, forget plot,
+         mark options={fill opacity=0.3, draw opacity=0.3},
+         discard if not={placement_id}{2}]
+  table[x=PC1, y=PC2, col sep=comma] {data/03_figure_pca_scores.csv};
+\addplot[placeDeep, only marks, mark=triangle*, mark size=0.7pt, forget plot,
+         mark options={fill opacity=0.3, draw opacity=0.3},
+         discard if not={placement_id}{3}]
+  table[x=PC1, y=PC2, col sep=comma] {data/03_figure_pca_scores.csv};
+\addplot[placeSurface, line width=1.0pt, mark=*, mark size=1.4pt,
+         discard if not={placement_id}{1}]
+  table[x=PC1, y=PC2, col sep=comma] {data/03_figure_pca_trajectory.csv};
+\addplot[placeShallow, line width=1.0pt, dashed, mark=square*, mark size=1.4pt,
+         discard if not={placement_id}{2}]
+  table[x=PC1, y=PC2, col sep=comma] {data/03_figure_pca_trajectory.csv};
+\addplot[placeDeep, line width=1.0pt, dash dot, mark=triangle*, mark size=1.6pt,
+         discard if not={placement_id}{3}]
+  table[x=PC1, y=PC2, col sep=comma] {data/03_figure_pca_trajectory.csv};
+\legend{surface, shallow, deep}
+
+% -------------------------------------------------------- (b) biotic share --
+\nextgroupplot[
+  title={\textbf{b}\quad Biotic share of inactivation},
+  xlabel={Temperature (\si{\celsius})},
+  ylabel={$\dk / k_{\mathrm{live}}$},
+  xmin=2, xmax=37, ymin=-4, ymax=1.1,
+  legend style={at={(0.03,0.05)}, anchor=south west},
+]
+\draw[phytoGrey, dashed, line width=0.5pt] (axis cs:2,0) -- (axis cs:37,0);
+\addplot[phytoBlue, solid, mark=*, mark size=1.1pt,
+         discard if not={matric_id}{1}]
+  table[x=temp_C, y=biotic_share, col sep=comma] {data/02_figure_antagonism.csv};
+\addplot[phytoTeal, dashed, mark=square*, mark size=1.1pt,
+         discard if not={matric_id}{2}]
+  table[x=temp_C, y=biotic_share, col sep=comma] {data/02_figure_antagonism.csv};
+\addplot[phytoSand, dash dot, mark=triangle*, mark size=1.2pt,
+         discard if not={matric_id}{3}]
+  table[x=temp_C, y=biotic_share, col sep=comma] {data/02_figure_antagonism.csv};
+\addplot[phytoRust, densely dotted, mark=diamond*, mark size=1.2pt,
+         discard if not={matric_id}{4}]
+  table[x=temp_C, y=biotic_share, col sep=comma] {data/02_figure_antagonism.csv};
+\legend{$-0.01$\,MPa, $-0.1$\,MPa, $-0.5$\,MPa, $-1.5$\,MPa}
+\end{groupplot}
+\end{tikzpicture}

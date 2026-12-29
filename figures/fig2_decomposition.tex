@@ -1,0 +1,127 @@
+% =============================================================================
+% Figure 2 -- the decomposition axis and the three inoculum pools.
+%
+% Four panels:
+%   (a) residue mass remaining, with the single exponential (the comparison)
+%       and the double exponential (the model) both drawn;
+%   (b) C:N on a shared x-axis;
+%   (c) the three inoculum pools at the surface placement;
+%   (d) the culturable-to-viable gap, which is the panel that reinterprets the
+%       existing literature and is the easiest one to leave out.
+%
+% Each series is filtered out of one long-form table by `discard if not`, which
+% maps unwanted rows to infinity; pgfplots cannot subset rows any other way.
+% Integer keys (placement_id, partition_id) are compared rather than names
+% because the comparison is on token strings.
+%
+% NOTE ON STYLE: the \addplot calls are written out one per series rather than
+% generated with \foreach. A \foreach variable inside an \addplot option list
+% is NOT expanded before pgfkeys stores the key, so `\addplot+[\col]` fails
+% with "Undefined control sequence: \pgfkeyscurrentkey ->\col". Unrolling is
+% longer and works; do not re-fold these into a loop.
+% =============================================================================
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={group size=2 by 2, horizontal sep=18mm, vertical sep=22mm},
+    phyto, width=60mm, height=40mm,
+  ]
+
+% ---------------------------------------------------------------- (a) mass --
+\nextgroupplot[
+  title={\textbf{a}\quad Residue mass remaining},
+  xlabel={Days after burial}, ylabel={Mass remaining (\%)},
+  xmin=0, xmax=375, ymin=0, ymax=105,
+  legend style={at={(0.03,0.05)}, anchor=south west},
+]
+% Single exponential first, in grey: the model being beaten, drawn beneath.
+\addplot[phytoGrey, densely dotted, line width=0.6pt, forget plot,
+         discard if not two={placement_id}{1}{residue_id}{1}]
+  table[x=time_days, y=mass_single, col sep=comma] {data/02_figure_mass_curves.csv};
+\addplot[phytoGrey, densely dotted, line width=0.6pt, forget plot,
+         discard if not two={placement_id}{2}{residue_id}{1}]
+  table[x=time_days, y=mass_single, col sep=comma] {data/02_figure_mass_curves.csv};
+\addplot[phytoGrey, densely dotted, line width=0.6pt, forget plot,
+         discard if not two={placement_id}{3}{residue_id}{1}]
+  table[x=time_days, y=mass_single, col sep=comma] {data/02_figure_mass_curves.csv};
+% The two-pool model, in the placement colours.
+\addplot[placeSurface, line width=1.0pt,
+         discard if not two={placement_id}{1}{residue_id}{1}]
+  table[x=time_days, y=mass_double, col sep=comma] {data/02_figure_mass_curves.csv};
+\addplot[placeShallow, line width=1.0pt,
+         discard if not two={placement_id}{2}{residue_id}{1}]
+  table[x=time_days, y=mass_double, col sep=comma] {data/02_figure_mass_curves.csv};
+\addplot[placeDeep, line width=1.0pt,
+         discard if not two={placement_id}{3}{residue_id}{1}]
+  table[x=time_days, y=mass_double, col sep=comma] {data/02_figure_mass_curves.csv};
+\addplot[placeSurface, only marks, mark=*, mark size=1.1pt, forget plot,
+         discard if not two={placement_id}{1}{residue_id}{1}]
+  table[x=time_days, y=mass_remaining_pct, col sep=comma] {data/02_figure_mass_points.csv};
+\addplot[placeShallow, only marks, mark=square*, mark size=1.1pt, forget plot,
+         discard if not two={placement_id}{2}{residue_id}{1}]
+  table[x=time_days, y=mass_remaining_pct, col sep=comma] {data/02_figure_mass_points.csv};
+\addplot[placeDeep, only marks, mark=triangle*, mark size=1.2pt, forget plot,
+         discard if not two={placement_id}{3}{residue_id}{1}]
+  table[x=time_days, y=mass_remaining_pct, col sep=comma] {data/02_figure_mass_points.csv};
+\legend{surface, shallow, deep}
+
+% ----------------------------------------------------------------- (b) C:N --
+\nextgroupplot[
+  title={\textbf{b}\quad Residue $\CN$},
+  xlabel={Days after burial}, ylabel={C\,:\,N},
+  xmin=0, xmax=375,
+]
+\addplot[placeSurface, mark=*, mark size=1.1pt,
+         discard if not two={placement_id}{1}{residue_id}{1}]
+  table[x=time_days, y=C_to_N, col sep=comma] {data/02_figure_mass_points.csv};
+\addplot[placeShallow, mark=square*, mark size=1.1pt,
+         discard if not two={placement_id}{2}{residue_id}{1}]
+  table[x=time_days, y=C_to_N, col sep=comma] {data/02_figure_mass_points.csv};
+\addplot[placeDeep, mark=triangle*, mark size=1.2pt,
+         discard if not two={placement_id}{3}{residue_id}{1}]
+  table[x=time_days, y=C_to_N, col sep=comma] {data/02_figure_mass_points.csv};
+
+% --------------------------------------------------------------- (c) pools --
+\nextgroupplot[
+  title={\textbf{c}\quad The three inoculum pools (surface)},
+  xlabel={Days after burial},
+  ylabel={$\log_{10}$ per g dry residue},
+  xmin=0, xmax=375, ymin=1.2, ymax=8,
+  legend style={at={(0.97,0.95)}, anchor=north east},
+]
+\draw[phyto lod] (axis cs:0,2) -- (axis cs:375,2)
+  node[pos=0.13, above, font=\sffamily\tiny, text=phytoLOD] {LOD};
+\addplot[poolCult, mark=*, mark size=1.0pt,
+         discard if not two={placement_id}{1}{partition_id}{1}]
+  table[x=time_days, y=logN_obs, col sep=comma] {data/02_figure_pool_points.csv};
+\addplot[poolViable, dashed, mark=square*, mark size=1.0pt,
+         discard if not two={placement_id}{1}{partition_id}{2}]
+  table[x=time_days, y=logN_obs, col sep=comma] {data/02_figure_pool_points.csv};
+\addplot[poolRelic, densely dotted, mark=diamond*, mark size=1.1pt,
+         discard if not two={placement_id}{1}{partition_id}{3}]
+  table[x=time_days, y=logN_obs, col sep=comma] {data/02_figure_pool_points.csv};
+% Left-censored samplings sit ON the limit line as open triangles: never
+% dropped, never plotted at zero.
+\addplot[phytoLOD, only marks, mark=triangle, mark size=2pt, forget plot,
+         discard if not={placement_id}{1}]
+  table[x=time_days, y=logN_cens, col sep=comma] {data/02_figure_pool_points.csv};
+\legend{culturable, viable, total DNA}
+
+% ----------------------------------------------------------------- (d) gap --
+\nextgroupplot[
+  title={\textbf{d}\quad Culturable-to-viable gap},
+  xlabel={Days after burial},
+  ylabel={$\log_{10}$ viable $-$ culturable},
+  xmin=0, xmax=375,
+]
+\draw[phytoGrey, dashed, line width=0.5pt] (axis cs:0,0) -- (axis cs:375,0);
+\addplot[placeSurface, mark=*, mark size=1.1pt,
+         discard if not={placement_id}{1}]
+  table[x=time_days, y=gap, col sep=comma] {data/02_figure_gap.csv};
+\addplot[placeShallow, dashed, mark=square*, mark size=1.1pt,
+         discard if not={placement_id}{2}]
+  table[x=time_days, y=gap, col sep=comma] {data/02_figure_gap.csv};
+\addplot[placeDeep, dash dot, mark=triangle*, mark size=1.2pt,
+         discard if not={placement_id}{3}]
+  table[x=time_days, y=gap, col sep=comma] {data/02_figure_gap.csv};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,74 @@
+% =============================================================================
+% Abstract. Structured, within the 250-300 word range the target journals take.
+% Every numeral is a macro from data/_values.tex, so the abstract cannot drift
+% from the analysis.
+% =============================================================================
+\begin{abstract}
+\noindent
+\textbf{Context.} Conservation agriculture has made residue retention a global
+default, and crop residues are a recognised reservoir --- an ecotone between
+plant and soil --- for the pathogens of the following crop. The quantitative
+literature behind that recognition is almost entirely fungal. For
+phytopathogenic bacteria, survival in residue is documented but never
+parameterised: no fitted decay parameter --- no $D$-value, half-life,
+Weibull $\delta$ or time to extinction --- has been published for any
+phytopathogenic bacterium in crop residue.
+
+\noindent
+\textbf{Objective.} We ask whether inoculum decline in residue is better
+described against \emph{decomposition stage} than against calendar time, and
+what follows for residue management if it is.
+
+\noindent
+\textbf{Methods.} We specify a split-plot field litterbag experiment crossing
+tillage placement (surface, \SIrange{5}{10}{\centi\metre},
+\SIrange{20}{25}{\centi\metre}) with residue type and mesh size, destructively
+sampled on a log-spaced schedule to one year, and a paired microcosm factorial
+crossing temperature, matric potential and live versus $\gamma$-irradiated
+soil. Inoculum is partitioned three ways at every sampling --- culturable,
+viable-but-non-culturable and relic DNA --- and fitted with left-, right- and
+interval-censored likelihoods. The rate parameter is then regressed on
+decomposition stage and the result solved as
+$\mathrm{d}N/\mathrm{d}t = -k(t)N^{p}$ for the non-isothermal field case.
+
+\noindent
+\textbf{Results.} Running the complete pipeline end to end on simulated series
+establishes three results about the framework itself. The stage model explains
+\RtwoStage\% of the variance in inactivation rate against \RtwoTime\% for
+calendar time ($\Delta\mathrm{AIC} = \DeltaAIC$). The coupled equation needs no
+numerical solver: substituting $u = N^{1-p}$ reduces it to a quadrature that is
+exact, and that makes the finite-time extinction implied by $p<1$ explicit
+rather than an artefact of a step size. And the stage covariates are
+near-collinear within one season at one site (largest variance inflation factor
+\VIFMax), with the consequence that the \emph{decision} quantity is recovered
+($r = \IdentCorTLOD$ for time to the detection limit) while the individual
+stage coefficients are not ($r = \IdentCorLogK$ for the instantaneous rate).
+
+\noindent
+\textbf{Scope.} This is a methodological contribution. What is offered for
+assessment is the decay-coupled framework --- the estimator, its
+identifiability properties, the power analysis and the software. The
+quantities reported here are produced by that pipeline running on data
+simulated from the parameter values of Table~\ref{tab:parameters}, which are
+declared with their provenance; they demonstrate what the framework yields and
+are not measurements of any field site. One section is an exception and is
+marked as such: the reanalysis of a published residue amplicon series, which
+measures the variance structure the framework assumes and finds it wrong ---
+residue placement explains \pct{\KerdPlaceRtwo} of bacterial community
+variation against \pct{\KerdDateRtwo} for sampling date, where the simulation
+assumes a ratio near ninety. Results concerning the behaviour of
+the estimator rather than the biology --- the identifiability analysis and the
+calibration of the power analysis --- are findings about the method and hold
+independently of the data being simulated.
+
+\noindent
+\textbf{Conclusion.} Residue decomposition stage, not elapsed time, is the
+operative axis for bacterial inoculum decline, which makes residue management a
+decomposition-rate problem rather than a calendar problem --- but the same
+analysis shows that the axis supports predictions of persistence, not
+attributions of mechanism, unless the design breaks the collinearity it rests
+on.
+\end{abstract}
+
+\keywords{crop residue; inoculum decline; viable but non-culturable; tillage;
+litterbag; residue microbiome; conservation agriculture; inactivation kinetics}

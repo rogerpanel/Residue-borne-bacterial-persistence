@@ -1,0 +1,8 @@
+quantity,value
+cor_logk,0.0709230863309438
+rmse_logk,1.01904212886612
+mean_offset_logk,-0.648428918775737
+p_est,0.859715205627707
+p_true,0.85
+logN0_est,7.26430455242342
+logN0_true,7.2

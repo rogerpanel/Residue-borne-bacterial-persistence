@@ -1,0 +1,174 @@
+% =============================================================================
+% Figure 3 -- fitted decay curves by tillage placement, and the management
+% transform.
+%
+% Panels a-c: one per placement, viable pool, with every converged candidate
+% model drawn thin and grey and the AICc-selected model drawn in the placement
+% colour. Showing the whole candidate set is the point: a figure that plots only
+% the winner cannot be distinguished from a figure that fitted only one model.
+% Panel d: time to the detection limit in months of rotation, which is the panel
+% an agronomist reads.
+%
+% The \addplot calls are unrolled rather than generated with \foreach: a
+% \foreach variable inside an option list is not expanded before pgfkeys stores
+% the key. See the note in fig2_decomposition.tex.
+% =============================================================================
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={group size=2 by 2, horizontal sep=18mm, vertical sep=22mm},
+    phyto, width=60mm, height=40mm,
+  ]
+
+\nextgroupplot[
+  title={\textbf{a}\quad surface},
+  xlabel={Days after burial},
+  ylabel={$\log_{10}$ per g dry residue},
+  xmin=0, xmax=375, ymin=1.2, ymax=8,
+]
+\draw[phyto lod] (axis cs:0,2) -- (axis cs:375,2);
+% Every converged candidate model, thin and grey.
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{1}{model_id}{1}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{1}{model_id}{2}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{1}{model_id}{3}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{1}{model_id}{4}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{1}{model_id}{5}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{1}{model_id}{6}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+% The AICc-selected model, in the placement colour.
+\addplot[placeSurface, line width=1.1pt, forget plot,
+         discard if not two={viable_panel}{1}{is_best}{1}]
+  table[x=time_days, y=logN, col sep=comma]
+  {data/02_figure_decay_curves.csv};
+\addplot[placeSurface, only marks, mark=*, mark size=1.2pt, forget plot,
+         discard if not two={placement_id}{1}{partition_id}{2}]
+  table[x=time_days, y=logN_obs, col sep=comma]
+  {data/02_figure_pool_points.csv};
+
+\nextgroupplot[
+  title={\textbf{b}\quad shallow},
+  xlabel={Days after burial},
+  ylabel={$\log_{10}$ per g dry residue},
+  xmin=0, xmax=375, ymin=1.2, ymax=8,
+]
+\draw[phyto lod] (axis cs:0,2) -- (axis cs:375,2);
+% Every converged candidate model, thin and grey.
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{2}{model_id}{1}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{2}{model_id}{2}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{2}{model_id}{3}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{2}{model_id}{4}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{2}{model_id}{5}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{2}{model_id}{6}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+% The AICc-selected model, in the placement colour.
+\addplot[placeShallow, line width=1.1pt, forget plot,
+         discard if not two={viable_panel}{2}{is_best}{1}]
+  table[x=time_days, y=logN, col sep=comma]
+  {data/02_figure_decay_curves.csv};
+\addplot[placeShallow, only marks, mark=*, mark size=1.2pt, forget plot,
+         discard if not two={placement_id}{2}{partition_id}{2}]
+  table[x=time_days, y=logN_obs, col sep=comma]
+  {data/02_figure_pool_points.csv};
+
+\nextgroupplot[
+  title={\textbf{c}\quad deep},
+  xlabel={Days after burial},
+  ylabel={$\log_{10}$ per g dry residue},
+  xmin=0, xmax=375, ymin=1.2, ymax=8,
+]
+\draw[phyto lod] (axis cs:0,2) -- (axis cs:375,2);
+% Every converged candidate model, thin and grey.
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{3}{model_id}{1}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{3}{model_id}{2}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{3}{model_id}{3}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{3}{model_id}{4}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{3}{model_id}{5}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+  \addplot[phytoGrey, line width=0.4pt, forget plot,
+           discard if not two={viable_panel}{3}{model_id}{6}]
+    table[x=time_days, y=logN, col sep=comma]
+    {data/02_figure_decay_curves.csv};
+% The AICc-selected model, in the placement colour.
+\addplot[placeDeep, line width=1.1pt, forget plot,
+         discard if not two={viable_panel}{3}{is_best}{1}]
+  table[x=time_days, y=logN, col sep=comma]
+  {data/02_figure_decay_curves.csv};
+\addplot[placeDeep, only marks, mark=*, mark size=1.2pt, forget plot,
+         discard if not two={placement_id}{3}{partition_id}{2}]
+  table[x=time_days, y=logN_obs, col sep=comma]
+  {data/02_figure_pool_points.csv};
+
+% --------------------------------------------------- (d) months of rotation --
+\nextgroupplot[
+  title={\textbf{d}\quad Months of rotation to the limit},
+  xlabel={Tillage placement},
+  ylabel={Months to $\LOD$ (viable pool)},
+  xtick={1,2,3}, xticklabels={surface, shallow, deep},
+  xmin=0.4, xmax=3.6, ymin=0, ymax=10,
+  ybar, bar width=10pt, enlarge x limits=0.25,
+  grid=none,
+]
+% One \addplot per placement so each bar carries its own colour, with
+% `bar shift=0pt` on each: without it pgfplots treats them as a grouped series
+% and offsets them sideways from their own x values.
+\addplot[fill=placeSurface!65, draw=placeSurface, bar shift=0pt, forget plot,
+         discard if not two={partition_id}{2}{placement_id}{1}]
+  table[x=placement_id, y=months_to_LOD, col sep=comma]
+  {data/02_figure_time_to_lod.csv};
+\addplot[fill=placeShallow!65, draw=placeShallow, bar shift=0pt, forget plot,
+         discard if not two={partition_id}{2}{placement_id}{2}]
+  table[x=placement_id, y=months_to_LOD, col sep=comma]
+  {data/02_figure_time_to_lod.csv};
+\addplot[fill=placeDeep!65, draw=placeDeep, bar shift=0pt, forget plot,
+         discard if not two={partition_id}{2}{placement_id}{3}]
+  table[x=placement_id, y=months_to_LOD, col sep=comma]
+  {data/02_figure_time_to_lod.csv};
+\end{groupplot}
+\end{tikzpicture}

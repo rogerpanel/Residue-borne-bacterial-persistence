@@ -1,0 +1,5 @@
+design,n_times,reps_per_time,n_obs,power,n_converged
+times8_rep1,8,1,80,1,200
+times4_rep2,4,2,80,1,200
+times2_rep4,2,4,80,1,200
+times12_rep1_subset,12,1,120,1,200

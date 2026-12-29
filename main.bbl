@@ -1,0 +1,274 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Almeida et~al.(2001)Almeida, Saraiva, Farias, Gaudencio, and
+  Torres]{Almeida2001}
+Alvaro M.~R. Almeida, Odilon~F. Saraiva, Jose R.~B. Farias, Carlos~A.
+  Gaudencio, and Eleno Torres.
+\newblock Survival of pathogens on soybean debris under no-tillage and
+  conventional tillage systems.
+\newblock \emph{Pesquisa Agropecuaria Brasileira}, 36\penalty0 (10):\penalty0
+  1231--1238, 2001.
+\newblock \doi{10.1590/S0100-204X2001001000003}.
+\newblock OPEN. The tillage-placement contrast this design rests on.
+
+\bibitem[Bai et~al.(2023)Bai, Xu, Wang, Li, Yu, Jiang, Li, and
+  Luo]{XccVBNC2023}
+Kaihong Bai, Xiaoli Xu, Xudong Wang, Yao Li, Chengxuan Yu, Na~Jiang, Jianqiang
+  Li, and Laixin Luo.
+\newblock Transcriptional profiling of {Xanthomonas campestris} pv.
+  {campestris} in viable but nonculturable state.
+\newblock \emph{BMC Genomics}, 24\penalty0 (1):\penalty0 111, 2023.
+\newblock \doi{10.1186/s12864-023-09200-z}.
+\newblock OPEN. Open access. Cited for the existence of a distinct
+  transcriptional programme in the non-culturable state, not for any specific
+  gene.
+
+\bibitem[Bujold et~al.(2001)Bujold, Paulitz, and Carisse]{Bujold2001}
+I.~Bujold, T.~C. Paulitz, and O.~Carisse.
+\newblock Effect of {Microsphaeropsis} sp. on the production of perithecia and
+  ascospores of {Gibberella zeae}.
+\newblock \emph{Plant Disease}, 85\penalty0 (9):\penalty0 977--984, 2001.
+\newblock \doi{10.1094/PDIS.2001.85.9.977}.
+\newblock SECONDARY for its numeric contents, REGISTERED for the record. Cited
+  as reported in the residue-microbiome review.
+
+\bibitem[Dhar et~al.(2024)Dhar, Delgado~Santander, and
+  A\'cimovi\'c]{EamyVBNC2024}
+Bidhan~Chandra Dhar, Ricardo Delgado~Santander, and Sr\dj an~G. A\'cimovi\'c.
+\newblock Improved canker processing and viability droplet digital {PCR} allow
+  detection of {Erwinia amylovora} viable nonculturable cells in apple bark.
+\newblock \emph{Microorganisms}, 12\penalty0 (2):\penalty0 376, 2024.
+\newblock \doi{10.3390/microorganisms12020376}.
+\newblock OPEN. Open access. The methodological precedent for viability ddPCR
+  in a woody plant matrix.
+
+\bibitem[Dugan et~al.(2005)Dugan, Lupien, Hernandez-Bello, Peever, and
+  Chen]{Dugan2005}
+F.~M. Dugan, S.~L. Lupien, M.~Hernandez-Bello, T.~L. Peever, and W.~Chen.
+\newblock Fungi resident in chickpea debris and their suppression of growth and
+  reproduction of {Didymella rabiei} under laboratory conditions.
+\newblock \emph{Journal of Phytopathology}, 153\penalty0 (7-8):\penalty0
+  431--439, 2005.
+\newblock \doi{10.1111/j.1439-0434.2005.00996.x}.
+\newblock SECONDARY for its numeric contents, REGISTERED for the record. The
+  result is a laboratory one, and the citing sentence says so. The quoted
+  phrase is the residue-microbiome review's summary of this work, not this
+  paper's own wording, and is attributed to the review.
+
+\bibitem[Fatmi and Schaad(2002)]{Fatmi2002}
+M.~Fatmi and N.~W. Schaad.
+\newblock Survival of {Clavibacter michiganensis} ssp. {michiganensis} in
+  infected tomato stems under natural field conditions in {California}, {Ohio}
+  and {Morocco}.
+\newblock \emph{Plant Pathology}, 51\penalty0 (2):\penalty0 149--154, 2002.
+\newblock \doi{10.1046/j.1365-3059.2002.00675.x}.
+\newblock REGISTERED. Field survival of a Gram-positive phytobacterium in host
+  stem tissue.
+
+\bibitem[Gazdik et~al.(2021)Gazdik, Magnus, Roberts, Baranski, Cechova,
+  Pokluda, Eichmeier, Grzebelus, and Baranek]{Xcc2021Soil}
+Filip Gazdik, Samuel Magnus, Steven~J. Roberts, Rafal Baranski, Jana Cechova,
+  Robert Pokluda, Ales Eichmeier, Dariusz Grzebelus, and Miroslav Baranek.
+\newblock Persistence of {Xanthomonas campestris} pv. {campestris} in field
+  soil in {Central Europe}.
+\newblock \emph{Microorganisms}, 9\penalty0 (3):\penalty0 591, 2021.
+\newblock \doi{10.3390/microorganisms9030591}.
+\newblock REGISTERED.
+
+\bibitem[Ghezzi and Steck(1999)]{XccVBNC1999}
+Julianna~I. Ghezzi and Todd~R. Steck.
+\newblock Induction of the viable but non-culturable condition in {Xanthomonas
+  campestris} pv. {campestris} in liquid microcosms and sterile soil.
+\newblock \emph{FEMS Microbiology Ecology}, 30\penalty0 (3):\penalty0 203--208,
+  1999.
+\newblock \doi{10.1111/j.1574-6941.1999.tb00648.x}.
+\newblock REGISTERED. Establishes that the non-culturable condition can be
+  induced in this pathovar in soil, which is the premise of the three-way
+  partition.
+
+\bibitem[Han et~al.(2018)Han, Jiang, Lv, Kan, Hao, Li, and Luo]{CmmVBNC2018}
+Sining Han, Na~Jiang, Qingyang Lv, Yumin Kan, Jianjun Hao, Jianqiang Li, and
+  Laixin Luo.
+\newblock Detection of {Clavibacter michiganensis} subsp. {michiganensis} in
+  viable but nonculturable state from tomato seed using improved {qPCR}.
+\newblock \emph{PLOS ONE}, 13\penalty0 (5):\penalty0 e0196525, 2018.
+\newblock \doi{10.1371/journal.pone.0196525}.
+\newblock OPEN. Open access. The precedent for a molecular viability assay
+  recovering cells that plating does not, in a plant matrix.
+
+\bibitem[Kassam et~al.(2022)Kassam, Friedrich, and Derpsch]{Kassam2022}
+Amir Kassam, Theodor Friedrich, and Rolf Derpsch.
+\newblock Successful experiences and lessons from conservation agriculture
+  worldwide.
+\newblock \emph{Agronomy}, 12\penalty0 (4):\penalty0 769, 2022.
+\newblock \doi{10.3390/agronomy12040769}.
+\newblock OPEN. Open access. Cited for the qualitative claim that conservation
+  agriculture is now practised worldwide. No hectare figure is quoted from it.
+
+\bibitem[Kerdraon et~al.(2019{\natexlab{a}})Kerdraon, Barret, Laval, and
+  Suffert]{Kerdraon2019Net}
+Lydie Kerdraon, Matthieu Barret, Valerie Laval, and Frederic Suffert.
+\newblock Differential dynamics of microbial community networks help identify
+  microorganisms interacting with residue-borne pathogens: the case of
+  {Zymoseptoria tritici} in wheat.
+\newblock \emph{Microbiome}, 7:\penalty0 125, 2019{\natexlab{a}}.
+\newblock \doi{10.1186/s40168-019-0736-0}.
+\newblock OPEN. The authors deposited their sequence table, taxonomy and sample
+  data. Their bacterial amplicon series is reanalysed in Section 5 of this
+  paper, which is its only measured result.
+
+\bibitem[Kerdraon et~al.(2019{\natexlab{b}})Kerdraon, Laval, and
+  Suffert]{Kerdraon2019Eco}
+Lydie Kerdraon, Valerie Laval, and Frederic Suffert.
+\newblock Microbiomes and pathogen survival in crop residues, an ecotone
+  between plant and soil.
+\newblock \emph{Phytobiomes Journal}, 3\penalty0 (4):\penalty0 246--255,
+  2019{\natexlab{b}}.
+\newblock \doi{10.1094/PBIOMES-02-19-0010-RVW}.
+\newblock OPEN. Read as the author preprint (arXiv:1903.02246). The review's
+  survival data are almost entirely fungal; it reports no bacterial survival
+  durations. The co-occurrence caution quoted in the Analysis section is from
+  this source.
+
+\bibitem[Ledman et~al.(2021)Ledman, Curland, Ishimaru, and
+  Dill-Macky]{Xtu2021Weeds}
+Kristi~E. Ledman, Rebecca~D. Curland, Carol~A. Ishimaru, and Ruth Dill-Macky.
+\newblock {Xanthomonas translucens} pv. {undulosa} identified on common weedy
+  grasses in naturally infected wheat fields in {Minnesota}.
+\newblock \emph{Phytopathology}, 111\penalty0 (7):\penalty0 1114--1121, 2021.
+\newblock \doi{10.1094/PHYTO-08-20-0337-R}.
+\newblock REGISTERED. The alternative-reservoir route that the residue pathway
+  must be distinguished from.
+
+\bibitem[Ledman et~al.(2023)Ledman, Osdaghi, Curland, Liu, and
+  Dill-Macky]{Xtu2023}
+Kristi~E. Ledman, Ebrahim Osdaghi, Rebecca~D. Curland, Zhaohui Liu, and Ruth
+  Dill-Macky.
+\newblock Epidemiology, host resistance, and genomics of the small grain
+  cereals pathogen {Xanthomonas translucens}: New advances and future
+  prospects.
+\newblock \emph{Phytopathology}, 113\penalty0 (11):\penalty0 2037--2047, 2023.
+\newblock \doi{10.1094/PHYTO-11-22-0403-SA}.
+\newblock REGISTERED. Synthesis for the focal pathogen group.
+
+\bibitem[Legrand et~al.(2017)Legrand, Picot, Cobo-D\'iaz, Chen, and
+  Le~Floch]{Legrand2017}
+Fabienne Legrand, Adeline Picot, Jos\'e~Francisco Cobo-D\'iaz, Wen Chen, and
+  Ga\'etan Le~Floch.
+\newblock Challenges facing the biological control strategies for the
+  management of {Fusarium} head blight of cereals caused by {\emph{f.
+  graminearum}}.
+\newblock \emph{Biological Control}, 113:\penalty0 26--38, 2017.
+\newblock \doi{10.1016/j.biocontrol.2017.06.011}.
+\newblock REGISTERED. A review of biocontrol strategy, not a primary
+  residue-antagonism experiment; cited as such.
+
+\bibitem[Longhi et~al.(2024)Longhi, Robaina, Leite, and Balbi-Pe\~na]{Xvv2024}
+Talita~Vigo Longhi, Renata~Rodrigues Robaina, Rui~Pereira Leite, and
+  Maria~Isabel Balbi-Pe\~na.
+\newblock Survival of {Xanthomonas vasicola} pv. {vasculorum} in soil and in
+  corn crop residues under the humid subtropical climate of {Southern Brazil}.
+\newblock \emph{Life}, 14\penalty0 (7):\penalty0 825, 2024.
+\newblock \doi{10.3390/life14070825}.
+\newblock REGISTERED.
+
+\bibitem[Okada et~al.(2022)Okada, Tsuchida, Rahman, and
+  Inoshima]{PMATwoRound2022}
+Ayaka Okada, Mizuki Tsuchida, Md.~Matiur Rahman, and Yasuo Inoshima.
+\newblock Two-round treatment with propidium monoazide completely inhibits the
+  detection of dead {Campylobacter} spp. cells by quantitative {PCR}.
+\newblock \emph{Frontiers in Microbiology}, 13:\penalty0 801961, 2022.
+\newblock \doi{10.3389/fmicb.2022.801961}.
+\newblock OPEN. Open access. The two-round requirement was established in
+  Campylobacter, not in a plant pathogen. The protocol validates it on the
+  focal organism rather than assuming it carries over.
+
+\bibitem[Silva~J\'unior et~al.(2019)Silva~J\'unior, Silva, Gon\c{c}alves,
+  Soman, Passos, and Maringoni]{Xcc2019Debris}
+T.~A.~F. Silva~J\'unior, J.~C. Silva, R.~M. Gon\c{c}alves, J.~M. Soman,
+  J.~R.~S. Passos, and A.~C. Maringoni.
+\newblock Survival of {Xanthomonas campestris} pv. {campestris} associated with
+  soil and cauliflower crop debris under {Brazilian} conditions.
+\newblock \emph{European Journal of Plant Pathology}, 156\penalty0
+  (2):\penalty0 399--411, 2019.
+\newblock \doi{10.1007/s10658-019-01888-8}.
+\newblock REGISTERED. Published online 2019, in the 2020 issue.
+
+\bibitem[Sulley et~al.(2021)Sulley, Hind, and Babadoost]{Xcu2021}
+Salisu Sulley, Sarah~R. Hind, and Mohammad Babadoost.
+\newblock Survival of {Xanthomonas cucurbitae} in different crop rotations,
+  plant debris, and weeds in pumpkin fields.
+\newblock \emph{Plant Health Progress}, 22\penalty0 (4):\penalty0 529--535,
+  2021.
+\newblock \doi{10.1094/PHP-03-21-0069-RS}.
+\newblock REGISTERED. Rotation and weed-reservoir evidence.
+
+\bibitem[Taylor et~al.(2026)Taylor, Suffert, Laval, Law, Zakeel, Barrett, and
+  Sprague]{BrownBridge2026}
+Katia Taylor, Fr\'ed\'eric Suffert, Val\'erie Laval, Simon~R. Law, Mohamed
+  Cassim~Mohamed Zakeel, Luke~G. Barrett, and Susan~J. Sprague.
+\newblock Breaking the brown bridge for residue-borne fungal disease control in
+  broadacre agricultural systems. a review.
+\newblock \emph{Agronomy for Sustainable Development}, 46\penalty0 (5), 2026.
+\newblock \doi{10.1007/s13593-026-01146-2}.
+\newblock REGISTERED. The review this paper is the bacterial counterpart to.
+  Its title restricts it to fungal pathogens. Two of its authors (Suffert,
+  Laval) are authors of the residue-microbiome reviews cited here, so the
+  fungal restriction is a scope decision by the same group, not an oversight.
+
+\bibitem[Vega and Romero(2016)]{Vega2016}
+D.~Vega and A.~M. Romero.
+\newblock Survival of {Clavibacter michiganensis} subsp. {michiganensis} in
+  tomato debris under greenhouse conditions.
+\newblock \emph{Plant Pathology}, 65\penalty0 (4):\penalty0 545--550, 2016.
+\newblock \doi{10.1111/ppa.12444}.
+\newblock REGISTERED. Published online 2015, in the 2016 issue. Numeric
+  contents not retrieved; cited only for the existence of a debris-survival
+  measurement under controlled conditions.
+
+\bibitem[Wahdan et~al.(2022)Wahdan, Ji, Sch\"adler, Wu, Sansupa, Tanunchai,
+  Buscot, and Purahong]{GCEF2022}
+Sara Fareed~Mohamed Wahdan, Li~Ji, Martin Sch\"adler, Yu-Ting Wu, Chakriya
+  Sansupa, Benjawan Tanunchai, Fran\c{c}ois Buscot, and Witoon Purahong.
+\newblock Future climate conditions accelerate wheat straw decomposition
+  alongside altered microbial community composition, assembly patterns, and
+  interaction networks.
+\newblock \emph{The ISME Journal}, 17\penalty0 (2):\penalty0 238--251, 2022.
+\newblock \doi{10.1038/s41396-022-01336-2}.
+\newblock REGISTERED. Cited for the phase-dependence of straw decomposition
+  under manipulated climate. The structural argument for a two-pool mass-loss
+  model is attributed to it; its numeric decomposition constants are not quoted
+  here.
+
+\bibitem[Wolfarth et~al.(2011)Wolfarth, Schrader, Oldenburg, Weinert, and
+  Brunotte]{Wolfarth2011}
+Friederike Wolfarth, Stefan Schrader, Elisabeth Oldenburg, Joachim Weinert, and
+  Joachim Brunotte.
+\newblock Earthworms promote the reduction of {Fusarium} biomass and
+  deoxynivalenol content in wheat straw under field conditions.
+\newblock \emph{Soil Biology and Biochemistry}, 43\penalty0 (9):\penalty0
+  1858--1865, 2011.
+\newblock \doi{10.1016/j.soilbio.2011.05.002}.
+\newblock SECONDARY for its numeric contents, REGISTERED for the record.
+  Encountered through the residue-microbiome review; the primary text was not
+  read. The title says Fusarium, not a named species, and the citing sentence
+  follows the title.
+
+\bibitem[Zhu and Chen(2016)]{Nonisothermal2016}
+Si~Zhu and Guibing Chen.
+\newblock Explicit numerical solutions of a microbial survival model under
+  nonisothermal conditions.
+\newblock \emph{Food Science \& Nutrition}, 4\penalty0 (2):\penalty0 284--289,
+  2016.
+\newblock \doi{10.1002/fsn3.288}.
+\newblock OPEN. Open access; published online 2015, in the 2016 issue. The
+  precedent for replacing the coupled differential form with an evaluated
+  integral of the inactivation rate. The closed form in the Problem statement
+  is that move carried through analytically for the power-law case.
+
+\end{thebibliography}

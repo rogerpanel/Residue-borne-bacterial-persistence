@@ -1,0 +1,122 @@
+% =============================================================================
+% Notation, the formulation this paper proposes, and antagonism as an estimand.
+% These open Materials and methods: the model is stated before the design that
+% is to estimate it.
+% =============================================================================
+\section{Materials and methods}
+\label{sec:methods}
+
+\subsection{Notation}
+\label{sec:notation}
+
+Let $N(t)$ be the quantity of a phytopathogenic bacterium recoverable from one
+gram of dry residue at time $t$ after the residue enters the field, and write
+$y(t) = \log_{10} N(t)$. Observation is subject to a per-matrix detection limit
+$\LOD$, established by spiking rather than assumed; a sample yielding no signal
+is recorded as $y(t) \leq \LOD$, which is \emph{data}, not a missing value.
+
+Residue state at time $t$ is summarised by the vector
+\begin{equation}
+  \bm{s}(t) = \bigl(\mrem(t),\ \CN(t),\ z,\ \DD(t),\ \WD(t)\bigr),
+  \label{eq:stage}
+\end{equation}
+where $\mrem$ is ash-corrected mass remaining as a percentage of the initial
+dry mass, $\CN$ is the carbon-to-nitrogen ratio of the remaining material, $z$
+is burial depth in centimetres, and $\DD$ and $\WD$ are cumulative degree-days
+and cumulative wet-days accumulated by the residue since burial, both derived
+from in-situ loggers. We call $\bm{s}(t)$ the \emph{decomposition stage}. It is
+a state of the substrate, not of the clock: two residues of the same age at two
+sites, or at two depths at one site, generally occupy different stages.
+
+The inoculum is partitioned into three pools at every destructive sampling,
+\begin{equation}
+  N_{\mathrm{cult}}(t) \;\le\; N_{\mathrm{viab}}(t) \;\le\; N_{\mathrm{tot}}(t),
+  \qquad
+  N_{\mathrm{relic}}(t) = N_{\mathrm{tot}}(t) - N_{\mathrm{viab}}(t),
+  \label{eq:pools}
+\end{equation}
+measured respectively by selective plating or BIO-PCR, by two-round
+PMAxx-coupled droplet digital PCR, and by total droplet digital PCR. The
+ordering in \eqref{eq:pools} is a property of the assays, not an assumption:
+each pool is a subset of the next by construction.
+
+\subsection{The formulation this paper proposes}
+\label{sec:proposal}
+
+We replace the time axis with the stage vector. Let the instantaneous
+inactivation rate be a function of stage,
+\begin{equation}
+  \log k(t) \;=\; \beta_{0} + \bm{\beta}^{\!\top} \bm{s}(t) + b_{\text{field}}
+  + b_{\text{block}},
+  \label{eq:ratemodel}
+\end{equation}
+with $b_{\text{field}}$ and $b_{\text{block}}$ normally distributed random
+effects, and let the inoculum follow
+\begin{equation}
+  \frac{\mathrm{d}N}{\mathrm{d}t} \;=\; -\,k(t)\,N^{p},
+  \qquad N(0) = N_{0},
+  \label{eq:decline}
+\end{equation}
+where $p$ governs the concavity of the survivor curve on the log scale:
+$p = 1$ reproduces log-linear decline, $p < 1$ a curve that steepens and
+reaches zero in finite time, $p > 1$ a tailing curve. Equations
+\eqref{eq:ratemodel}--\eqref{eq:decline} are the object this paper estimates.
+Because $\bm{s}$ varies over the season, \eqref{eq:decline} is non-isothermal
+and non-isohydric: the rate parameter is itself a trajectory, which is the
+standard treatment in predictive microbiology for dynamic conditions
+\citep{Nonisothermal2016} and which the residue literature has not adopted.
+
+Three properties of this formulation matter for what can be concluded from it,
+and we state them here rather than discovering them in the Results.
+
+\paragraph{P1. It nests the conventional model.} Setting $\bm{\beta} = \bm{0}$
+and $p = 1$ returns \eqref{eq:conventional} exactly, so the comparison between
+them is a nested model comparison and not a contest between formalisms. This is
+why the central result of Section~\ref{sec:results} can be reported as a
+difference in AIC.
+
+\paragraph{P2. It does not need a numerical solver.} Writing $n = N/N_{0}$ and
+substituting $u = n^{1-p}$ turns \eqref{eq:decline} into
+$\mathrm{d}u/\mathrm{d}t = -(1-p)\,k(t)$, whose solution is
+\begin{equation}
+  n(t) \;=\;
+  \begin{cases}
+    \bigl[\,1 - (1-p)K(t)\,\bigr]^{1/(1-p)}, & K(t) < \dfrac{1}{1-p},\\[8pt]
+    0, & \text{otherwise,}
+  \end{cases}
+  \qquad K(t) = \int_{0}^{t} k(s)\,\mathrm{d}s
+  \label{eq:closedform}
+\end{equation}
+for $p \neq 1$, and $n(t) = e^{-K(t)}$ for $p = 1$. Equation
+\eqref{eq:closedform} is exact for any rate trajectory $k(t)$, so the only
+numerical error in the whole coupling step is the quadrature of a smooth
+integrand. The move itself is not new --- \citet{Nonisothermal2016} replace the
+coupled differential form of the Geeraerd model with an evaluated integral of
+the inactivation rate for exactly this reason --- and we claim no priority for
+it. What \eqref{eq:closedform} adds is that for the power-law case the
+remaining step is not merely a quadrature but a closed form in $K$, which is
+what makes the extinction boundary explicit. It also puts the finite-time extinction implied by $p < 1$ on the
+page, where it can be argued with, instead of leaving it to emerge as a
+disagreement between integrators. Supplementary Methods~\ref{sup:relocated} reports what that
+disagreement amounts to in practice.
+
+\paragraph{P3. Its coefficients and its predictions are not identified
+together.} The components of $\bm{s}(t)$ are all monotone in time within a
+single season at a single site: mass falls, $\CN$ narrows, degree-days and
+wet-days accumulate. They are therefore near-collinear by construction, and
+\eqref{eq:ratemodel} can predict well while $\bm{\beta}$ remains poorly
+determined. This is not a defect of the estimator to be tuned away; it is a
+property of the design, and it bounds the claims the model supports. Writing
+$\tau$ for the time at which $N$ first crosses $\LOD$,
+\begin{equation}
+  \tau \;=\; \inf\{\, t \ge 0 \;:\; y(t) \le \LOD \,\},
+  \label{eq:tau}
+\end{equation}
+the quantity a grower needs is $\tau$, and $\tau$ depends on $\bm{\beta}$ only
+through the integral $K$. Two coefficient vectors that integrate to the same
+$K$ over the season give the same $\tau$ and are empirically
+indistinguishable, however different the mechanisms they describe. The
+identifiability analysis in Section~\ref{sec:identifiability} measures exactly
+this, and it is the reason this paper reports $\tau$ as a prediction and treats
+the signs of $\bm{\beta}$ as hypotheses rather than findings.
+

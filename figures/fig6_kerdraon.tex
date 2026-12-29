@@ -1,0 +1,67 @@
+% =============================================================================
+% The Kerdraon reanalysis: the one figure in this paper drawn from measured data.
+% Panel (a) is the ordination the PERMANOVA was run on. Panel (b) sets the
+% variance components it returns against the ones the simulation assumed, which
+% is the comparison the reader needs and the one it would be easiest to omit.
+% =============================================================================
+\begin{tikzpicture}
+\pgfplotstableread[col sep=comma]{data/kerdraon_ordination.csv}\kerdord
+\pgfplotstableread[col sep=comma]{data/kerdraon_centroids.csv}\kerdcen
+
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=22mm},
+  width=0.46\textwidth, height=0.42\textwidth,
+  tick label style={font=\scriptsize},
+  label style={font=\small}, title style={font=\small\bfseries},
+]
+
+% ---- (a) ordination -------------------------------------------------------
+\nextgroupplot[
+  title={(a) Aitchison ordination, measured},
+  xlabel={PC1 (\KerdPCOne\%)}, ylabel={PC2 (\KerdPCTwo\%)},
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west,
+                draw=none, fill=white, fill opacity=0.8, text opacity=1,
+                row sep=-1pt},
+  legend cell align=left,
+]
+  % Samples, split by placement. Faint: 360 points are context, not the result.
+  \addplot[only marks, mark=*, mark size=0.6pt, phytoTeal, opacity=0.30,
+           restrict expr to domain={\thisrow{placement_code}}{-0.5:0.5}]
+    table[x=pc1, y=pc2] {\kerdord};
+  \addlegendentry{Above ground}
+  \addplot[only marks, mark=*, mark size=0.6pt, phytoRust, opacity=0.30,
+           restrict expr to domain={\thisrow{placement_code}}{0.5:1.5}]
+    table[x=pc1, y=pc2] {\kerdord};
+  \addlegendentry{Soil contact}
+  % Date centroids within each placement: the trajectory the eye should follow.
+  \addplot[mark=o, mark size=1.9pt, phytoTeal, thick,
+           restrict expr to domain={\thisrow{placement_code}}{-0.5:0.5}]
+    table[x=pc1, y=pc2] {\kerdcen};
+  \addlegendentry{\quad date means}
+  \addplot[mark=square, mark size=1.9pt, phytoRust, thick,
+           restrict expr to domain={\thisrow{placement_code}}{0.5:1.5}]
+    table[x=pc1, y=pc2] {\kerdcen};
+  \addlegendentry{\quad date means}
+
+% ---- (b) variance components, assumed against measured --------------------
+\nextgroupplot[
+  title={(b) Variance explained},
+  ybar, bar width=7pt,
+  symbolic x coords={Date, Placement, Inoculation},
+  xtick=data, x tick label style={font=\scriptsize},
+  ylabel={$R^{2}$ (\%)}, ymin=0, ymax=100,
+  enlarge x limits=0.28,
+  nodes near coords, nodes near coords style={font=\tiny},
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east,
+                draw=none, fill=white, fill opacity=0.8, text opacity=1},
+  legend cell align=left,
+]
+  \addplot[fill=phytoSand, draw=phytoSand!70!black] coordinates {
+    (Date, 92.0) (Placement, 1.0) (Inoculation, 0) };
+  \addlegendentry{assumed (simulated)}
+  \addplot[fill=phytoTeal, draw=phytoTeal!70!black] coordinates {
+    (Date, \KerdDateRtwo) (Placement, \KerdPlaceRtwo)
+    (Inoculation, \KerdInocRtwo) };
+  \addlegendentry{measured (reanalysis)}
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,52 @@
+% =============================================================================
+% 7. Conclusion.
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Crop residue is a transient reservoir, and the word that matters is
+\emph{transient}. How long the reservoir lasts has been reported in calendar
+units, estimated from the longest interval at which an organism happened to be
+recovered, and for phytopathogenic bacteria it has never been reported as a
+fitted parameter at all.
+
+This paper replaces the calendar with the substrate. Inactivation rate is
+modelled as a function of decomposition stage --- mass remaining, $\CN$, burial
+depth, cumulative degree-days and cumulative wet-days --- and the resulting
+time-varying rate is coupled to inoculum decline through
+$\mathrm{d}N/\mathrm{d}t = -k(t)N^{p}$. The stage formulation nests the
+conventional one, so the comparison is a nested model comparison; on the series
+analysed here it wins by \DeltaAIC{} AIC units and raises explained variance
+from \pct{\RtwoTime} to \pct{\RtwoStage}. Inoculum is
+partitioned three ways at every sampling, so that culturability and viability
+are separated rather than conflated, and ``not detected after $t$'' is carried
+as censored data rather than discarded.
+
+Three results concern the method rather than the biology, and they are the ones
+that transfer. The coupled equation needs no numerical solver: substituting
+$u = N^{1-p}$ reduces it to a quadrature which is exact, makes the finite-time
+extinction implied by $p<1$ explicit, and runs fast enough for verification to
+be affordable. The hypothesis test underlying the design analysis was
+anti-conservative for a numerical reason that no amount of additional
+simulation would have revealed, and a calibration check at a null effect is
+therefore a precondition for reporting power, not a companion to it. And the
+stage covariates are near-collinear within one season at one site, with the
+consequence that the framework identifies the integral of the rate --- and hence
+time to the detection limit, at $r = \IdentCorTLOD$ --- while leaving the
+decomposition of that integral into mechanisms undetermined.
+
+That last result sets the terms on which the framework should be used and
+extended. As it stands it supports prediction of persistence, and it does not
+support attribution to mechanism; obtaining the second requires replication
+across sites or seasons, or a manipulation that moves one decomposition
+covariate while holding another fixed. Until then, the defensible claim is the
+one this paper makes: residue decomposition stage, not elapsed time, is the
+operative axis for bacterial inoculum decline, which makes residue management a
+decomposition-rate problem rather than a calendar problem.
+
+This is the first decay parameter framework offered for a phytopathogenic
+bacterium in crop residue, and here we show for the first time that none has
+previously been reported and that the standard inactivation models of
+predictive microbiology have never been applied to this class of organism. The
+contribution is the coupling, its estimator and the limits of what it can
+identify --- limits this paper states rather than leaves to be discovered.

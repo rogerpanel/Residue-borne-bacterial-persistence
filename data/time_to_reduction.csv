@@ -1,0 +1,10 @@
+group,best_model,t_4log_days,t_to_LOD_days
+deep/culturable,weibull_mafart,92.0889370046148,114.76525607375
+deep/viable,weibull_mafart,93.3840255140131,116.648232327922
+deep/total_dna,biphasic,nan,nan
+shallow/culturable,weibull_mafart,140.922736509314,171.831497065882
+shallow/viable,weibull_mafart,142.288791649601,173.948056395509
+shallow/total_dna,biphasic,nan,nan
+surface/culturable,weibull_mafart,211.801211800531,255.893700834307
+surface/viable,weibull_mafart,214.420503838456,261.478421795872
+surface/total_dna,loglin_tail,nan,nan

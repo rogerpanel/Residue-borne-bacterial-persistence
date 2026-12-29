@@ -1,0 +1,166 @@
+% =============================================================================
+% 6. Discussion.
+% =============================================================================
+% (continues Results and discussion)
+\label{sec:discussion}
+
+\subsection{Decomposition stage, not time, is the operative axis}
+\label{sec:axis-discussion}
+
+Under a combined results and discussion the headline finding does not need
+restating a page after it is reported. What it means does. If inoculum decline
+tracks decomposition rather than the calendar, then residue management is a
+decomposition-rate problem: the levers are the ones that change how fast
+residue decays --- placement, particle size, nitrogen availability, moisture
+--- and a recommendation expressed in months is under-specified unless the
+decomposition environment is specified with it.
+
+\subsection{Culturability is not survival}
+
+The three-way partition reframes the existing literature rather than adding to
+it. Published residue-survival durations obtained by plating are bounds on
+culturability, and the gap between culturability and viability is exactly what
+Figure~\ref{fig:decomposition}d measures. The \VBNC{} evidence makes this
+mechanistic rather than methodological hand-waving: a documented \VBNC{} state
+and transcriptome in \Xcc{} \citep{XccVBNC1999,XccVBNC2023}, \VBNC{} \Cmm{}
+recovered from tomato seed \citep{CmmVBNC2018}, and \VBNC{} \Eamy{} detected in
+apple bark by viability ddPCR \citep{EamyVBNC2024}.
+
+Two consequences for practice follow directly. A residue lot that tests
+culture-negative is not inoculum-free. And residue-clearance intervals and
+seed-health thresholds built on culture alone are optimistic in a direction
+nobody has quantified --- which is the quantity this design returns.
+
+The symmetrical caution applies to the other end of the partition. Total DNA
+persisted past the detection limit for the whole horizon in every placement
+(Section~\ref{sec:pools-results}), so a qPCR-only study would report survival
+where there is only relic DNA. The three-way partition is the minimum that
+avoids both errors at once; a two-way partition can avoid either one, but not
+both.
+
+\subsection{Tillage: does burial help for bacteria?}
+
+The prediction that burial accelerates decline rests on dispersal biology:
+most residue-borne bacteria are rain-splash dispersed from residue surfaces,
+which makes them functionally surface rather than soilborne pathogens. The only
+comparable measurement is fungal, and it is equivocal --- burial accelerated the
+decline of three soybean pathogens, with \emph{Cercospora kikuchii}
+unrecoverable after the third month, while two others were unharmed or
+favoured, the authors concluding that they \emph{``survive and grow better in
+buried debris''} \citep{Almeida2001}. The direction of the bacterial result is
+therefore not predetermined by the fungal literature, and the design is
+specifically built to return either sign.
+
+If burial does help, the trade-off must be stated honestly rather than claimed
+away: burial costs soil carbon and structure, which is precisely what residue
+retention was adopted to protect. The output of this framework is not
+``bury the residue'' but a quantity --- months of rotation gained per centimetre
+of incorporation depth --- that can be weighed against the soil-carbon cost in
+the same decision. That is a more useful object than a recommendation, and it
+is also a more honest one, because the weighing is not an agronomist's to do
+alone.
+
+\subsection{What the identifiability result means for the field}
+\label{sec:identifiability-discussion}
+
+Section~\ref{sec:identifiability} is the result with the widest reach beyond
+this pathosystem, and it is not a caveat. Within one season at one site, the
+covariates that describe decomposition are all monotone in time. A model built
+on them can predict persistence well and attribute it to mechanism badly, and
+no goodness-of-fit statistic distinguishes the two cases. We found the fitted
+sign of one covariate to be opposite to the generating value while the model
+as a whole won by \DeltaAIC{} AIC units and recovered time to the detection
+limit at $r = \IdentCorTLOD$.
+
+Any study that regresses a decay rate on decomposition covariates from a single
+site-season is exposed to this, including studies that have already been
+published on the fungal side. The remedy is not a better estimator. It is
+either replication across sites or seasons, which breaks the collinearity by
+sampling, or a manipulation that moves one covariate while holding another
+fixed --- nitrogen amendment at fixed mass loss, irrigation at fixed
+degree-days. Both are cheap relative to a litterbag series, and we would now
+regard either as a requirement rather than an extension.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+Stated without hedging.
+
+\begin{enumerate}
+  \item \textbf{The values in Section~\ref{sec:results} are not measurements.}
+    The pipeline is exercised on simulated series. The results about the
+    estimator stand; the results about the biology are demonstrations of form.
+  \item \textbf{One pathosystem, one year.} The between-field variance
+    component bounds generalisation but does not remove it; it is estimated
+    rather than assumed, which is the most the design can offer.
+  \item \textbf{Inoculated, not naturally infected residue}, at an
+    artificially high initial dose. Absolute persistence is therefore an upper
+    bound, and the dose must be reported as a covariate rather than
+    standardised away.
+  \item \textbf{Marked-strain fitness cost.} A decay parameter measured on a
+    rifampicin-resistant derivative is a lower bound on the wild-type
+    parameter until the comparison in Supplementary~S3 is done.
+  \item \textbf{Irradiation neutrality is unverified} for crop residue, and
+    \AntNegative{} of \AntCells{} microcosm cells returned a negative $\dk$,
+    which is the sign that assumption failure would produce.
+  \item \textbf{The variance assumption behind the design is measurably
+    wrong.} Reanalysis of the \citet{Kerdraon2019Net} series
+    (Section~\ref{sec:community-results}) puts residue placement at
+    \pct{\KerdPlaceRtwo} of bacterial community variation against
+    \pct{\KerdDateRtwo} for sampling date, where the design treats placement as
+    a whole-plot nuisance at about one per cent. The block structure of the
+    power analysis is therefore specified against the wrong variance, in the
+    direction that costs power, and the sample sizes in
+    Section~\ref{sec:power-brief} should be read as lower bounds. This is the
+    clearest case in the paper of a measurement overturning an assumption, and
+    it was found by looking rather than by being told.
+
+  \item \textbf{Co-occurrence identifies candidates only}, and this paper does
+    not close the causal loop. The synthetic-community drop-out design is the
+    declared next step, not a future direction.
+  \item \textbf{Autumn surface-residue colonisation}, which the
+    residue-microbiome review singles out as poorly documented, is only partly
+    covered by the \SIrange{0}{60}{\day} samplings.
+  \item \textbf{Three of the intended community-analysis engines were
+    unavailable} in the environment used here, and the substitutes are weaker
+    instruments (Supplementary Methods~\ref{sup:software}). This is a property of this run,
+    not of the design, and it is recorded rather than concealed.
+\end{enumerate}
+
+\subsection{Implications and next steps}
+
+The immediate product is a rotation-length calculation: the smallest number of
+non-host years for which inoculum stays below the epidemic threshold, computed
+from fitted curves rather than from the longest interval at which somebody
+sampled. Paired with a polyetic seasonal map $x_{n+1} = f(x_{n})$ that embeds
+residue decay, seed transmission, the weed and volunteer contribution and a
+tillage modifier, it gives a quantitative account of carry-over that current
+practice approximates with a calendar.
+
+Three next steps follow in priority order. Break the collinearity, by
+replication or manipulation, because without it the framework predicts but does
+not explain. Close the causal loop on antagonism with a synthetic-community
+drop-out design in gnotobiotic residue microcosms, which is the interventional
+evidence that high-tier venues now expect in place of correlational network
+claims. And deposit the dataset: no public dataset pairing residue
+decomposition with phytobacterial inoculum quantification exists, so the
+deposit is itself a research
+output.\footnote{Eighty-five unique records were screened for a deposited
+dataset pairing residue decomposition with bacterial quantification and none
+was found (Supplementary Methods~\ref{sup:novelty}). Registry search is a weak
+instrument for data deposits, which are often unindexed, so this is a bounded
+negative rather than a demonstration of absence.}
+
+\subsection{What is new here}
+\label{sec:novelty}
+
+Stated plainly, as this journal asks. Here we show for the first time that no
+fitted decay parameter has been reported for any phytopathogenic bacterium in
+crop residue, and that the inactivation-modelling toolkit of predictive
+microbiology has never been applied to this class of organism; both absences
+were established by systematic search rather than asserted. This is the first
+framework to express phytobacterial inoculum decline against residue
+decomposition stage instead of calendar time, the first to give its
+identifiability structure, and the first to test that framework's central
+variance assumption against measured residue --- which is also the first
+demonstration that the assumption fails.

@@ -1,0 +1,14 @@
+mass loss, buried vs surface, 6 months & 44.4\% vs 34.9\% (1998); 48.2\% vs 39.0\% (1999) & \provPublic & soybean debris litterbags; conventional vs no-till \\
+straw mass loss over 420 d & 56\% ambient, 62\% future climate & \provPublic & grassland climate-manipulation litterbags \\
+phase-dependence of straw k & k higher under future climate only at 0-60 d & \provPublic & two-pool signature; motivates the double exponential \\
+k\_true (pathogen decay rate in residue) & simulated from beta = (-2.43, -0.0135, -0.0075, 0.024, 0.145, 0.09) & \provUnverified & no fitted decay parameter for any phytopathogenic bacterium in residue exists to calibrate against \\
+p (concavity of the inactivation curve) & 0.85 & \provPrior & chosen so the curve is mildly concave; the joint fit recovers it \\
+sigma\_obs (assay replicate SD, log10) & 0.35 & \provPrior & order of assay-replicate scatter in comparable ddPCR work \\
+sigma\_block (between-field SD of log k) & 0.18 & \provPrior & order of between-site variation in litterbag decay rates \\
+LOD (log10 per g dry residue) & 2.0 & \provPrior & set by the per-matrix spiking validation, not assumed \\
+biotic share of inactivation & 0.15-0.50 across the microcosm grid & \provPrior & the quantity the live/irradiated contrast estimates \\
+irradiation neutrality & assumed complete, with no chemistry change & \provUnverified & standard practice, not validated for crop residue \\
+rate ratio under H1 & 1.25, 1.50, 2.00 & \provPrior & stated as a rate ratio because no effect size can be anchored \\
+sampling schedule (days) & 0, 14, 30, 60, 120, 180, 270, 365 & \provPrior & log-spaced; the spacing itself is tested in script 04 \\
+C:N trajectory of decomposing residue & 28 falling to 12 over 365 d & \provPrior & monotone within one season, hence the collinearity reported above \\
+residue-microbiome succession timing & shifts at 14-56 d and 56-168 d & \provPublic & copiotroph to oligotroph transition in wheat residue

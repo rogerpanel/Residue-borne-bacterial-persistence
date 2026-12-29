@@ -1,0 +1,45 @@
+% =============================================================================
+% Formerly the opening of "Problem statement and preliminaries". Under the
+% IMRaD structure ASD requires, the part of that section which frames the gap
+% and states what would falsify the paper belongs in the Introduction; the part
+% which states the model belongs in Materials and methods, and is in
+% 02b_problem_methods.tex. The text is unchanged apart from heading level.
+% =============================================================================
+\subsection{The conventional formulation, and what it asserts}
+\label{sec:conventional}
+
+The standard analysis of a residue-survival experiment regresses $y$ on elapsed
+time, with management as a factor:
+\begin{equation}
+  y(t) = \alpha + \beta\,t + \gamma_{\text{placement}} + \varepsilon,
+  \qquad \varepsilon \sim \mathcal{N}(0, \sigma^{2}).
+  \label{eq:conventional}
+\end{equation}
+Equation~\eqref{eq:conventional} is usually described as a description. It is
+not: it is a claim, and a strong one. It asserts that the instantaneous rate of
+inoculum loss is constant in time within a placement, so that the only thing
+that distinguishes a residue that has lost half its mass in a wet autumn from
+one that has lost a tenth of its mass in a dry one is which column of the
+design matrix they sit in. Everything that could make those two residues
+different --- substrate exhaustion, decomposer succession, the nitrogen status
+of what remains, the heat and water the material has actually experienced ---
+is absorbed into $\varepsilon$ and reported as noise.
+
+Three consequences follow, and all three are visible in the published
+literature. Survival durations do not transfer between sites, because
+\eqref{eq:conventional} has no term in which a site could differ except its
+intercept. Rotation advice is given in calendar units, because the model offers
+no other units. And between-site variation is reported as a nuisance rather
+than estimated, because the model has nowhere to put it.
+
+\subsection{What would falsify the paper}
+\label{sec:falsification}
+
+Stating this in advance is cheap and disciplining. The central claim fails if
+the stage model does not beat \eqref{eq:conventional} on out-of-sample
+prediction once the collinearity in P3 is accounted for; the burial prediction
+fails if $\tau$ does not shorten with depth; the partition claim fails if the
+culturable and viable trajectories coincide within assay error; and the
+antagonism claim fails if $\dk$ shows no interaction with temperature and water
+potential. Each of these is a result the design can return, and each is
+reported in Section~\ref{sec:results} whether or not it goes our way.
